@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card">
+    <view class="title">阵容详情</view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容名称</view>
+      <view class="form-value">{{team.name}}</view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容类型</view>
+      <view class="form-value">{{team.type}}</view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容描述</view>
+      <view class="form-value">{{team.description}}</view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">精灵搭配</view>
+      <view class="pokemon-list">
+        <view class="pokemon-item" wx:for="{{team.pokemons}}" wx:key="index">
+          <view class="pokemon-image-upload">
+            <image class="pokemon-image" src="{{item.image || '../../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFill" />
+          </view>
+          <view class="pokemon-info">
+            <view class="pokemon-name">{{item.name}}</view>
+            <view class="pokemon-role">{{item.role || '未设置'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容分析</view>
+      <view class="form-value">{{team.analysis || '未设置'}}</view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">创建时间</view>
+      <view class="form-value">{{formatDate(team.createdAt)}}</view>
+    </view>
+    
+    <view class="form-actions">
+      <button class="back-button" bindtap="navigateBack">返回</button>
+      <button class="edit-button" bindtap="navigateToEdit">编辑</button>
+    </view>
+  </view>
+</view>

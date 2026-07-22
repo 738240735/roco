@@ -1,0 +1,68 @@
+<view class="container">
+
+  <view class="decoration decoration-1"></view>
+  <view class="decoration decoration-2"></view>
+  <view class="decoration decoration-3"></view>
+  <view class="decoration decoration-4"></view>
+
+  <view class="logo-area">
+    <image class="locke-kingdom-icon" src="../../images/app-icon.png" mode="aspectFill" />
+    <text class="app-title">完善资料</text>
+    <text class="app-subtitle">使用微信头像和昵称</text>
+  </view>
+
+  <view class="form-area">
+    <view class="form-item">
+      <text class="form-label">头像</text>
+      <button 
+        class="avatar-btn" 
+        open-type="chooseAvatar" 
+        bindchooseavatar="onChooseAvatar"
+      >
+        <view class="avatar">
+          <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-img" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-icon">👤</text>
+          </view>
+        </view>
+      </button>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input 
+        class="nickname-input"
+        type="nickname"
+        placeholder="点击输入微信昵称"
+        value="{{nickName}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+  </view>
+
+  <view class="login-button-area">
+    <button 
+      class="btn btn-primary locke-kingdom-button" 
+      bindtap="submitAuth"
+      disabled="{{!canSubmit}}"
+    >
+      {{isSubmitting ? '提交中...' : '确认完善'}}
+    </button>
+  </view>
+
+  <view class="agreement-area">
+    <checkbox-group bindchange="onAgreeChange">
+      <checkbox value="agree" checked="{{isAgree}}" class="custom-checkbox" />
+    </checkbox-group>
+    <view class="agreement-text">
+      <text>我已阅读并同意</text>
+      <text class="agreement-link" bindtap="viewAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="agreement-link" bindtap="viewPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="other-login-area">
+    <text class="other-login-text">完善资料即表示同意相关服务条款</text>
+  </view>
+</view>

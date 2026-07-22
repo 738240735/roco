@@ -1,0 +1,29 @@
+<view class="container">
+  <!-- 装饰元素 -->
+  <view class="decoration decoration-1"></view>
+  <view class="decoration decoration-2"></view>
+  <view class="decoration decoration-3"></view>
+
+  <!-- 帮助中心卡片 -->
+  <view class="help-card">
+    <view class="card-header">
+      <text class="card-title">帮助中心</text>
+    </view>
+    
+    <view class="help-content">
+      <view class="help-item" bindtap="toggleHelp" data-id="1">
+        <view class="help-item-header">
+          <text class="help-item-title">如何处理交易纠纷？</text>
+          <text class="help-item-arrow">{{helpItems[0].isOpen ? '▼' : '▶'}}</text>
+        </view>
+        <view wx:if="{{helpItems[0].isOpen}}" class="help-item-content">
+          <text class="help-item-text">如果在交易过程中遇到纠纷，请及时联系平台客服，我们会尽快处理。
+
+联系方式：
+- 邮箱：contact@luoke.com
+- QQ群：123456789</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

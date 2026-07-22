@@ -1,0 +1,189 @@
+<view class="container">
+  <view class="card">
+    <view class="title">精灵管理</view>
+    <view class="action-bar">
+      <button class="add-button" bindtap="showModal">添加精灵</button>
+      <button class="import-button" bindtap="showImportModal">导入精灵</button>
+      <button class="batch-delete-btn" bindtap="batchDelete" wx:if="{{selectedCount > 0}}">批量删除({{selectedCount}})</button>
+    </view>
+    
+    <view class="search-bar">
+      <input placeholder="搜索精灵名称或序号" bindinput="onSearch" value="{{searchKeyword}}" />
+      <button type="primary" bindtap="search">搜索</button>
+      <view class="select-all" bindtap="toggleSelectAll">
+        <checkbox checked="{{selectAll}}" />
+        <text>全选</text>
+      </view>
+    </view>
+    
+    <view class="pokemon-list">
+      <view class="pokemon-item" wx:for="{{pokemons}}" wx:key="_id" wx:for-index="idx">
+        <view class="select-box">
+          <checkbox checked="{{item.selected}}" bindchange="toggleSelect" data-index="{{idx}}" />
+        </view>
+        <view class="pokemon-info">
+          <view class="pokemon-number">#{{item.number}}</view>
+          <view class="pokemon-name">{{item.name}}</view>
+          <view class="pokemon-quality">资质: {{item.quality}}</view>
+          <view class="pokemon-type" wx:if="{{item.type}}">{{item.type}}{{item.subType ? ' / ' + item.subType : ''}}</view>
+        </view>
+        <view class="pokemon-actions">
+          <button class="edit-button" bindtap="navigateToEdit" data-id="{{item._id}}">编辑</button>
+          <button class="delete-btn" bindtap="deletePokemon" data-id="{{item._id}}" data-index="{{idx}}">删除</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <view class="empty" wx:else-if="{{!loading && pokemons.length === 0}}">暂无精灵数据</view>
+    
+    <view class="pagination" wx:if="{{!loading && pokemons.length > 0}}">
+      <button bindtap="prevPage" disabled="{{page === 1}}">上一页</button>
+      <view class="page-info">第 {{page}} 页，共 {{totalPages}} 页</view>
+      <button bindtap="nextPage" disabled="{{page >= totalPages}}">下一页</button>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="onModalContentTap">
+      <view class="modal-header">
+        <text class="modal-title">{{currentModal === 'add' ? '添加精灵' : '导入精灵数据'}}</text>
+        <view class="modal-close" bindtap="closeModal">×</view>
+      </view>
+      
+      <view class="modal-tabs">
+        <view class="tab-item {{currentModal === 'add' ? 'active' : ''}}" bindtap="switchModal" data-type="add">添加精灵</view>
+        <view class="tab-item {{currentModal === 'import' ? 'active' : ''}}" bindtap="switchModal" data-type="import">导入精灵</view>
+      </view>
+      
+      <scroll-view scroll-y class="modal-body">
+        <view wx:if="{{currentModal === 'add'}}">
+          <view class="form-item">
+            <view class="form-label">精灵图片</view>
+            <view class="image-upload">
+              <view class="image-list">
+                <view wx:for="{{formData.imageUrls}}" wx:key="index" class="image-item">
+                  <image src="{{item}}" mode="aspectFill" />
+                  <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+                    <text>×</text>
+                  </view>
+                </view>
+                <view wx:if="{{formData.imageUrls.length < 9}}" class="image-placeholder" bindtap="uploadImage">
+                  <text>点击上传图片</text>
+                </view>
+              </view>
+              <text class="image-hint">最多上传9张图片，第一张将作为默认显示</text>
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">精灵序号</view>
+            <input placeholder="请输入精灵序号" bindinput="onNumberChange" value="{{formData.number}}" type="number" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">精灵名称</view>
+            <input placeholder="请输入精灵名称" bindinput="onNameChange" value="{{formData.name}}" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">初始资质</view>
+            <input placeholder="请输入初始资质" bindinput="onQualityChange" value="{{formData.quality}}" type="number" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">主属性</view>
+            <input placeholder="请输入主属性" bindinput="onTypeChange" value="{{formData.type}}" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">副属性</view>
+            <input placeholder="请输入副属性" bindinput="onSubTypeChange" value="{{formData.subType}}" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">异色形态图片</view>
+            <view class="image-upload">
+              <view class="image-list">
+                <view wx:for="{{formData.shinyImageUrls}}" wx:key="index" class="image-item">
+                  <image src="{{item}}" mode="aspectFill" />
+                  <view class="image-delete" bindtap="deleteShinyImage" data-index="{{index}}">
+                    <text>×</text>
+                  </view>
+                </view>
+                <view wx:if="{{formData.shinyImageUrls.length < 9}}" class="image-placeholder" bindtap="uploadShinyImage">
+                  <text>点击上传异色图片</text>
+                </view>
+              </view>
+              <text class="image-hint">最多上传9张图片，第一张将作为默认显示</text>
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">特性</view>
+            <textarea placeholder="请输入特性" bindinput="onCharacteristicsChange" value="{{formData.characteristics}}" />
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">能力值</view>
+            <view class="ability-values">
+              <input placeholder="生命" bindinput="onLifeChange" value="{{formData.life}}" type="number" />
+              <input placeholder="物攻" bindinput="onAttackChange" value="{{formData.attack}}" type="number" />
+              <input placeholder="魔攻" bindinput="onSpAttackChange" value="{{formData.spattack}}" type="number" />
+              <input placeholder="物防" bindinput="onDefenseChange" value="{{formData.defense}}" type="number" />
+              <input placeholder="魔防" bindinput="onSpDefenseChange" value="{{formData.spdefense}}" type="number" />
+              <input placeholder="速度" bindinput="onSpeedChange" value="{{formData.speed}}" type="number" />
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">性格推荐</view>
+            <view class="personality-list">
+              <view wx:for="{{personalities}}" wx:key="index" class="personality-item">
+                <view class="personality-main">
+                  <input placeholder="性格" bindinput="onPersonalityChange" data-index="{{index}}" value="{{item.text}}" />
+                  <input placeholder="增加" bindinput="onPersonalityIncreaseChange" data-index="{{index}}" value="{{item.increase}}" />
+                  <view class="arrow up" bindtap="onArrowUpClick" data-index="{{index}}">⬆️</view>
+                  <input placeholder="减少" bindinput="onPersonalityDecreaseChange" data-index="{{index}}" value="{{item.decrease}}" />
+                  <view class="arrow down" bindtap="onArrowDownClick" data-index="{{index}}">⬇️</view>
+                </view>
+                <view class="remove-button" bindtap="removePersonality" data-index="{{index}}">删除</view>
+              </view>
+              <view class="add-personality" bindtap="addPersonality">
+                <text>添加性格</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">个体值推荐</view>
+            <view class="iv-inputs">
+              <input placeholder="个体值1" bindinput="onIv1Change" value="{{formData.iv1}}" />
+              <input placeholder="个体值2" bindinput="onIv2Change" value="{{formData.iv2}}" />
+              <input placeholder="个体值3" bindinput="onIv3Change" value="{{formData.iv3}}" />
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <view class="form-label">进化方式</view>
+            <textarea placeholder="请输入进化方式" bindinput="onEvolutionMethodChange" value="{{formData.evolutionMethod}}" />
+          </view>
+        </view>
+        
+        <view wx:if="{{currentModal === 'import'}}">
+          <view class="form-item">
+            <view class="form-label">精灵数据</view>
+            <textarea placeholder="请粘贴精灵数据，格式：序号 | 名称 | 资质 | 主属性 | 副属性 | 特性 | 生命 | 物攻 | 魔攻 | 物防 | 魔防 | 速度" bindinput="onDataChange" value="{{pokemonData}}" style="height: 400rpx;" maxlength="100000"></textarea>
+            <view class="form-hint">数据格式示例：001 | 迪莫 | 582 | 光 | | 暂无 | 80 | 100 | 120 | 70 | 80 | 132</view>
+            <view class="form-hint" style="margin-top: 8rpx;">说明：副属性和特性可以为空，能力值如果为空将设为0</view>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <view class="modal-footer">
+        <button class="modal-cancel" bindtap="closeModal">取消</button>
+        <button class="modal-submit" bindtap="{{currentModal === 'add' ? 'submitAdd' : 'submitImport'}}" disabled="{{loading}}">{{loading ? '提交中...' : '提交'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

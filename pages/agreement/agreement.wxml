@@ -1,0 +1,99 @@
+<view class="container">
+  <view class="header">
+    <text class="title">用户协议</text>
+  </view>
+  <view class="content">
+    <view class="section">
+      <text class="section-title">1. 协议的接受</text>
+      <text class="section-content">
+        欢迎使用洛克精灵通！本协议是您与洛克精灵通之间关于使用洛克精灵通服务的法律协议。
+        您在使用洛克精灵通服务前，应当仔细阅读并理解本协议的全部内容。
+        如您不同意本协议的任何条款，您应立即停止注册或使用洛克精灵通服务。
+        您的注册、登录、使用等行为即视为对本协议的接受和遵守。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">2. 用户账户</text>
+      <text class="section-content">
+        2.1 您需要通过微信登录来使用洛克精灵通服务。
+        2.2 您应妥善保管您的微信账号及密码，对使用您账号进行的所有操作负全部责任。
+        2.3 如发现账号被他人非法使用，您应立即通知洛克精灵通。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">3. 用户行为规范
+        3.1 您在使用洛克精灵通服务时应遵守法律法规，不得利用洛克精灵通从事违法活动。
+        3.2 您不得利用洛克精灵通服务侵犯他人的合法权益，包括但不限于知识产权、隐私权等。
+        3.3 您不得发布、传播虚假信息、骚扰信息、垃圾信息等不良内容。
+        3.4 您不得干扰洛克精灵通服务的正常运行，不得破坏洛克精灵通的技术保护措施。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">4. 服务内容</text>
+      <text class="section-content">
+        4.1 洛克精灵通提供的服务包括但不限于：精灵图鉴查询、属性计算器、攻略分享等。
+        4.2 洛克精灵通有权根据业务发展需要调整、更新服务内容。
+        4.3 洛克精灵通不保证服务的不间断性和无错误性，不对因服务中断或错误给用户造成的损失承担责任。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">5. 知识产权</text>
+      <text class="section-content">
+        5.1 洛克精灵通及其相关服务中包含的所有内容（包括但不限于文字、图片、音频、视频、图表等）的知识产权归洛克精灵通所有。
+        5.2 未经洛克精灵通授权，您不得复制、修改、传播、展示、出售或利用洛克精灵通的任何内容。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">6. 隐私政策</text>
+      <text class="section-content">
+        洛克精灵通重视用户隐私保护，具体内容请参见《隐私政策》。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">7. 协议的修改</text>
+      <text class="section-content">
+        7.1 洛克精灵通有权根据法律法规的变化和业务发展需要修改本协议。
+        7.2 修改后的协议将在洛克精灵通上公布，您继续使用洛克精灵通服务即视为接受修改后的协议。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">8. 终止服务</text>
+      <text class="section-content">
+        8.1 如您违反本协议，洛克精灵通有权终止向您提供服务。
+        8.2 您可以随时停止使用洛克精灵通服务。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">9. 免责声明</text>
+      <text class="section-content">
+        9.1 洛克精灵通不对因网络故障、系统故障、自然灾害等不可抗力原因导致的服务中断或数据丢失承担责任。
+        9.2 洛克精灵通不对用户因使用洛克精灵通服务而产生的任何间接损失承担责任。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">10. 法律适用与争议解决</text>
+      <text class="section-content">
+        10.1 本协议的订立、执行、解释及争议的解决均适用中华人民共和国法律。
+        10.2 如就本协议发生任何争议，双方应协商解决；协商不成的，任何一方均有权向有管辖权的人民法院提起诉讼。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">11. 其他条款</text>
+      <text class="section-content">
+        11.1 本协议构成您与洛克精灵通之间的完整协议，取代之前的任何口头或书面协议。
+        11.2 如本协议的任何条款被认定为无效或不可执行，不影响其他条款的效力。
+        11.3 洛克精灵通未行使或执行本协议的任何权利或规定，不构成对该权利或规定的放弃。
+      </text>
+    </view>
+  </view>
+</view>

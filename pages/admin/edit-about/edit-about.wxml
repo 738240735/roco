@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">编辑关于我们</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">应用名称</text>
+      <input class="form-input" value="{{aboutInfo.appName}}" placeholder="请输入应用名称" bindinput="onAppNameChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">应用描述</text>
+      <textarea class="form-textarea" value="{{aboutInfo.appDescription}}" placeholder="请输入应用描述" maxlength="200" bindinput="onAppDescriptionChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">我们的使命</text>
+      <textarea class="form-textarea" value="{{aboutInfo.mission}}" placeholder="请输入使命" maxlength="300" bindinput="onMissionChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">联系邮箱</text>
+      <input class="form-input" value="{{aboutInfo.contactEmail}}" placeholder="请输入联系邮箱" bindinput="onContactEmailChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">QQ群</text>
+      <input class="form-input" value="{{aboutInfo.contactQq}}" placeholder="请输入QQ群" bindinput="onContactQqChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">版本信息</text>
+      <input class="form-input" value="{{aboutInfo.version}}" placeholder="请输入版本信息" bindinput="onVersionChange" />
+    </view>
+    
+    <button class="btn btn-primary locke-kingdom-button" bindtap="saveAboutInfo">保存信息</button>
+  </view>
+</view>

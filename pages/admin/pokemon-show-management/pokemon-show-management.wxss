@@ -1,0 +1,211 @@
+.container {
+  padding: 16rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 装饰元素 */
+.decoration {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.decoration-1 {
+  top: 0;
+  right: 0;
+  width: 500rpx;
+  height: 500rpx;
+  background: #4A6BFF;
+  border-radius: 0 0 0 50%;
+}
+
+.decoration-2 {
+  bottom: 0;
+  left: 0;
+  width: 300rpx;
+  height: 300rpx;
+  background: #4CAF50;
+  border-radius: 0 50% 0 0;
+}
+
+.decoration-3 {
+  top: 50%;
+  right: 50%;
+  width: 200rpx;
+  height: 200rpx;
+  background: #FF6B6B;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+}
+
+/* 管理员标题 */
+.admin-header {
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.admin-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 2rpx 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 内容容器 */
+.content-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 管理员卡片 */
+.admin-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.15);
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-user {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.card-time {
+  font-size: 20rpx;
+  color: #999;
+  display: block;
+}
+
+.card-pokemon {
+  font-size: 22rpx;
+  color: #4A6BFF;
+  font-weight: 600;
+  background: rgba(74, 107, 255, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 卡片内容 */
+.card-content {
+  margin-bottom: 20rpx;
+}
+
+.content-text {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+}
+
+.like-info {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.like-count {
+  font-size: 22rpx;
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+/* 卡片操作 */
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+  justify-content: flex-end;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.15);
+}
+
+.btn-danger {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #ff7875;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.empty-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 375rpx) {
+  .container {
+    padding: 12rpx;
+  }
+  
+  .admin-title {
+    font-size: 32rpx;
+  }
+  
+  .admin-card {
+    padding: 20rpx;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12rpx;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

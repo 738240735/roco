@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "阵容搭配",
+  "usingComponents": {
+    "feedback-float-button": "../../../components/feedback-float-button/feedback-float-button"
+  }
+}

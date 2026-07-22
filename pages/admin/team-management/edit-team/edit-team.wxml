@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="card">
+    <view class="title">编辑阵容</view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容名称</view>
+      <input placeholder="请输入阵容名称" bindinput="onNameChange" value="{{name}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">阵容描述</view>
+      <textarea placeholder="请输入阵容描述" bindinput="onDescriptionChange" value="{{description}}" style="height: 150rpx;"></textarea>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">精灵搭配</view>
+      <view class="pokemon-list">
+        <view class="pokemon-item" wx:for="{{pokemons}}" wx:key="index">
+          <view class="pokemon-header">
+            <view class="pokemon-image-upload">
+              <image class="pokemon-image" src="{{item.imageUrl || '../../../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFill" />
+              <button class="upload-button" bindtap="uploadPokemonImage" data-index="{{index}}">上传图片</button>
+            </view>
+          </view>
+          
+          <view class="pokemon-form">
+            <input placeholder="精灵名称" bindinput="onPokemonNameChange" data-index="{{index}}" value="{{item.name}}" />
+            <input placeholder="属性（如：火、水）" bindinput="onPokemonTypeChange" data-index="{{index}}" value="{{item.type}}" />
+            <input placeholder="子属性（如：翼、龙）" bindinput="onPokemonSubtypeChange" data-index="{{index}}" value="{{item.subtype}}" />
+            <input placeholder="性格推荐" bindinput="onPokemonNatureChange" data-index="{{index}}" value="{{item.nature}}" />
+            <input placeholder="血脉（如：火、普通）" bindinput="onPokemonBloodlineChange" data-index="{{index}}" value="{{item.bloodline}}" />
+            <input placeholder="技能推荐" bindinput="onPokemonSkillChange" data-index="{{index}}" value="{{item.skill}}" />
+            <input placeholder="个体值推荐（如：速度，生命，物攻）" bindinput="onPokemonIVChange" data-index="{{index}}" value="{{item.iv}}" />
+            <button class="remove-button" bindtap="removePokemon" data-index="{{index}}">删除</button>
+          </view>
+        </view>
+        <button class="add-pokemon-button" bindtap="addPokemon">添加精灵</button>
+      </view>
+    </view>
+    
+    <view class="form-actions">
+      <button class="cancel-button" bindtap="cancel">取消</button>
+      <button class="submit-button" bindtap="submit" disabled="{{loading}}">{{loading ? '提交中...' : '提交'}}</button>
+    </view>
+  </view>
+</view>

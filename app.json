@@ -1,0 +1,80 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/toolbox/toolbox",
+    "pages/toolbox/team-builder/team-builder",
+    "pages/toolbox/team-detail/team-detail",
+    "pages/toolbox/egg-query/egg-query",
+    
+    "pages/mine/mine",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/admin/admin",
+    "pages/admin/login/login",
+    
+    "pages/about/about",
+    "pages/help/help",
+    "pages/guide/guide",
+    "pages/guide/detail/detail",
+    "pages/toolbox/pokedex/pokedex",
+    "pages/toolbox/pokedex/pokemon-detail/pokemon-detail",
+    "pages/toolbox/pokedex/pokemon-show/pokemon-show",
+    "pages/toolbox/pokedex/pokemon-show-rank/pokemon-show-rank",
+    "pages/toolbox/calculator/calculator",
+    "pages/toolbox/egg-group/egg-group",
+    "pages/toolbox/cipher-translate/cipher-translate",
+    "pages/feedback/feedback",
+
+    "pages/admin/feedback-management/feedback-management",
+    "pages/admin/add-banner/add-banner",
+    "pages/admin/edit-about/edit-about",
+    "pages/admin/pokemon-management/pokemon-management",
+    "pages/admin/pokemon-management/add-pokemon/add-pokemon",
+    "pages/admin/pokemon-management/edit-pokemon/edit-pokemon",
+    "pages/admin/pokemon-management/import-pokemon/import-pokemon",
+    "pages/admin/team-management/team-management",
+    "pages/admin/team-management/add-team/add-team",
+    "pages/admin/team-management/edit-team/edit-team",
+    "pages/admin/property-icon-management/property-icon-management",
+    "pages/admin/pokemon-show-management/pokemon-show-management",
+    "pages/admin/egg-group-management/egg-group-management",
+    "pages/admin/egg-data-management/egg-data-management",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/upload-background/upload-background",
+    "pages/mine/my-shows/my-shows"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "洛克精灵通",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true,
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/toolbox/toolbox",
+        "text": "工具箱",
+        "iconPath": "images/tab-tool.png",
+        "selectedIconPath": "images/tab-tool-active.png"
+      },
+      
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "icon": "images/app-icon.jpg"
+}

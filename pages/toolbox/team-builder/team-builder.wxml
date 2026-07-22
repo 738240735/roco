@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="title-section">
+      <view class="main-title">阵容搭配</view>
+      <view class="progress-bar">
+        <view class="progress-fill"></view>
+      </view>
+    </view>
+    <view class="subtitle">发现最适合你的精灵组合</view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 阵容列表 -->
+  <view wx:elif="{{!loading && teams.length > 0}}">
+    <view class="team-list">
+      <view class="team-card" wx:for="{{teams}}" wx:key="_id" bindtap="navigateToTeamDetail" data-id="{{item._id}}">
+        <view class="team-header">
+          <text class="team-name">{{item.name}}</text>
+          <view class="team-type-badge">{{item.type}}</view>
+        </view>
+        <view class="team-description">{{item.description}}</view>
+        <view class="team-pokemons">
+          <view class="pokemon-item" wx:for="{{item.pokemons}}" wx:key="index" wx:for-item="pokemon">
+            <text class="pokemon-name">{{pokemon.name}}</text>
+          </view>
+        </view>
+        <view class="team-footer">
+          <view class="pokemon-count">
+            <text class="count-label">精灵数量</text>
+            <text class="count-value">{{item.pokemons.length}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-container" wx:else>
+    <view class="empty-icon">🎮</view>
+    <text class="empty-title">暂无阵容搭配</text>
+    <text class="empty-subtitle">快来创建你的第一个阵容吧</text>
+  </view>
+
+  <!-- 反馈悬浮按钮 -->
+  <feedback-float-button />
+</view>

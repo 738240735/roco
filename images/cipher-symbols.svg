@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <g id="sym-A">
+      <path d="M20,10 L50,40 M20,10 L20,30 M50,40 L30,40" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-B">
+      <path d="M30,10 L50,10 L50,40 L20,40 L20,20 L40,20" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-CK">
+      <path d="M50,25 L30,45 M50,25 L30,5" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-D">
+      <circle cx="35" cy="20" r="12" stroke="#333" stroke-width="3" fill="none"/>
+      <circle cx="35" cy="35" r="12" stroke="#333" stroke-width="3" fill="none"/>
+    </g>
+    <g id="sym-E">
+      <path d="M15,15 L50,15 L50,40 L15,40" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-F">
+      <path d="M15,45 L45,15 M45,15 L45,35 M15,45 L35,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-G">
+      <path d="M20,20 L45,45 M45,20 L20,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-H">
+      <path d="M20,10 L20,45 M45,10 L45,30 M20,25 L45,25" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-I">
+      <path d="M20,10 L50,10 L40,45 L30,45 Z" stroke="#333" stroke-width="4" fill="#333"/>
+    </g>
+    <g id="sym-J">
+      <path d="M20,25 L35,15 L50,25 L35,35 Z M35,25 L35,35" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-K">
+      <path d="M20,10 L20,45 M20,25 L45,10 M20,25 L45,40" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-L">
+      <path d="M20,45 L20,15 L45,15" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-M">
+      <path d="M15,40 L35,10 L55,40" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-N">
+      <path d="M35,10 L35,45 M15,25 L55,25" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-O">
+      <path d="M15,25 A15,15 0 0,1 45,25 A10,15 0 0,1 15,25" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-P">
+      <path d="M20,45 L20,15 L45,15 L45,30 L30,30" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-Q">
+      <circle cx="35" cy="30" r="15" stroke="#333" stroke-width="3" fill="none"/>
+      <path d="M35,15 L35,45 M20,30 L50,30" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-R">
+      <path d="M20,10 L20,45 M20,10 L45,10 L45,30 L30,30 L45,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-S">
+      <path d="M15,35 L45,35 L35,20 L45,5" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-T">
+      <path d="M10,15 L60,15 M35,15 L35,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-U">
+      <path d="M15,15 L15,40 L50,40 L50,15" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-VW">
+      <path d="M10,45 L35,15 L60,45 M35,15 L35,35" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-X">
+      <path d="M15,15 L55,45 M55,15 L15,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-Y">
+      <path d="M20,45 L40,15 L60,45" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="sym-Z">
+      <path d="M35,10 L35,45 M20,30 L50,30" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>

@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="header">
+    <text class="title">隐私政策</text>
+  </view>
+  <view class="content">
+    <view class="section">
+      <text class="section-title">1. 隐私政策的接受</text>
+      <text class="section-content">
+        欢迎使用洛克精灵通！洛克精灵通重视用户隐私保护，致力于为您提供更安全、更可靠的服务。
+        本隐私政策旨在向您说明洛克精灵通如何收集、使用、存储和保护您的个人信息。
+        您在使用洛克精灵通服务前，应当仔细阅读并理解本隐私政策的全部内容。
+        如您不同意本隐私政策的任何条款，您应立即停止注册或使用洛克精灵通服务。
+        您的注册、登录、使用等行为即视为对本隐私政策的接受和遵守。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">2. 个人信息的收集</text>
+      <text class="section-content">
+        2.1 我们收集的个人信息包括：
+        - 您通过微信登录时提供的微信账号信息（如昵称、头像等）
+        - 您在使用洛克精灵通服务时产生的使用数据（如浏览历史、搜索记录等）
+        
+        2.2 我们不会收集与服务无关的个人信息，也不会收集敏感个人信息。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">3. 个人信息的使用</text>
+      <text class="section-content">
+        3.1 我们收集的个人信息将用于：
+        - 提供和改善洛克精灵通服务
+        - 处理您的交易请求
+        - 向您推荐相关内容
+        - 保障服务的安全性
+        3.2 我们不会将您的个人信息用于与服务无关的目的。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">4. 个人信息的存储</text>
+      <text class="section-content">
+        4.1 我们将您的个人信息存储在安全的服务器上，采取了适当的安全措施保护您的个人信息。
+        4.2 我们会根据法律法规的要求和业务需要，确定个人信息的存储期限。
+        4.3 当个人信息不再需要时，我们会按照规定删除或匿名化处理您的个人信息。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">5. 个人信息的共享</text>
+      <text class="section-content">
+        5.1 我们不会向第三方共享您的个人信息，除非：
+        - 获得您的明确授权
+        - 法律法规要求
+        - 为了保护洛克精灵通或其他用户的合法权益
+        5.2 我们可能会与第三方服务提供商共享匿名化的用户数据，用于服务改进和数据分析。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">6. 个人信息的保护</text>
+      <text class="section-content">
+        6.1 我们采取了多种安全措施保护您的个人信息，包括：
+        - 数据加密
+        - 访问控制
+        - 安全审计
+        6.2 尽管我们采取了安全措施，但互联网传输和存储都存在一定的安全风险，我们无法完全保证个人信息的绝对安全。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">7. 用户权利</text>
+      <text class="section-content">
+        7.1 您有权：
+        - 访问和查看您的个人信息
+        - 要求更正或删除您的个人信息
+        - 要求限制个人信息的处理
+        - 要求导出您的个人信息
+        7.2 如您需要行使上述权利，请联系我们。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">8. 隐私政策的修改</text>
+      <text class="section-content">
+        8.1 我们可能会根据法律法规的变化和业务发展需要修改本隐私政策。
+        8.2 修改后的隐私政策将在洛克精灵通上公布，您继续使用洛克精灵通服务即视为接受修改后的隐私政策。
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">9. 联系我们</text>
+      <text class="section-content">
+        9.1 如您对本隐私政策有任何疑问或建议，请联系我们。
+        9.2 联系方式：2944766581@qq.com
+      </text>
+    </view>
+    
+    <view class="section">
+      <text class="section-title">10. 其他条款</text>
+      <text class="section-content">
+        10.1 本隐私政策构成您与洛克精灵通之间关于个人信息处理的完整协议。
+        10.2 如本隐私政策的任何条款被认定为无效或不可执行，不影响其他条款的效力。
+      </text>
+    </view>
+  </view>
+</view>

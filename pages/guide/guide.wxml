@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="{{currentType === 'news' ? '搜索资讯文章' : '搜索攻略文章'}}" bindinput="onSearch" />
+    <button style="margin-left: 16rpx;">搜索</button>
+  </view>
+  
+  <!-- 文章列表 -->
+  <view wx:if="{{filteredGuides.length > 0}}">
+    <view class="card" wx:for="{{filteredGuides}}" wx:key="_id" bindtap="navigateToDetail" data-id="{{item._id}}">
+      <view style="display: flex;">
+        <image src="{{item.image}}" style="width: 160rpx; height: 120rpx; border-radius: 8rpx; margin-right: 16rpx;" />
+        <view style="flex: 1;">
+          <text style="font-size: 32rpx; font-weight: bold; margin-bottom: 8rpx; display: block;">{{item.title}}</text>
+          <view style="display: flex; overflow-x: auto; margin-bottom: 8rpx;">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+          </view>
+          <text style="font-size: 24rpx; color: #999;">{{item.author}} · {{item.date}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" bindtap="loadMore">加载更多{{currentType === 'news' ? '资讯' : '攻略'}}</view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <image src="../images/guide.png" style="width: 160rpx; height: 160rpx; margin-bottom: 24rpx;" />
+    <text style="font-size: 28rpx; color: #666; margin-bottom: 16rpx;">{{currentType === 'news' ? '暂无资讯文章' : '暂无攻略文章'}}</text>
+    <text style="font-size: 24rpx; color: #999; text-align: center; line-height: 1.5;">管理员还没有发布{{currentType === 'news' ? '资讯' : '攻略'}}文章，
+请稍后再试</text>
+  </view>
+</view>

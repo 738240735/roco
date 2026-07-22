@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "feedback-float-button": "../../components/feedback-float-button/feedback-float-button"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "navigationBarTitleText": "洛克精灵通"
+}

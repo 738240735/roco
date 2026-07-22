@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="header-bg"></view>
+    <view class="user-card">
+      <view class="avatar-section">
+        <button 
+          class="avatar-btn" 
+          open-type="chooseAvatar" 
+          bindchooseavatar="onChooseAvatar"
+          wx:if="{{loginStatus === 'success'}}"
+        >
+          <view class="avatar">
+            <image wx:if="{{userInfo && userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" class="avatar-img" mode="aspectFill" />
+            <view wx:else class="avatar-placeholder">
+              <text class="avatar-icon">👤</text>
+            </view>
+          </view>
+        </button>
+        <view class="avatar" wx:else>
+          <view class="avatar-placeholder loading">
+            <text class="avatar-icon">👤</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="user-info">
+        <view class="user-name-wrap" wx:if="{{loginStatus === 'success'}}">
+          <input 
+            class="user-name-input"
+            type="nickname"
+            placeholder="点击设置微信昵称"
+            value="{{userInfo && userInfo.nickName ? userInfo.nickName : ''}}"
+            bindblur="onNicknameBlur"
+          />
+        </view>
+        <text class="user-name" wx:else>{{loginStatus === 'loading' ? '登录中...' : '登录失败'}}</text>
+        <button wx:if="{{loginStatus === 'failed'}}" class="retry-btn" bindtap="retryLogin">重新登录</button>
+        <view class="user-meta" wx:if="{{loginStatus === 'success'}}">
+          <text class="meta-item">信用分: {{userInfo.creditScore || 100}}</text>
+          <text wx:if="{{isAdmin}}" class="meta-item admin-tag">管理员</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group">
+      <view wx:for="{{menuList}}" wx:key="id" class="menu-item" bindtap="navigateToMenu" data-url="{{item.url}}">
+        <text class="menu-icon">{{item.icon}}</text>
+        <text class="menu-title">{{item.name}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{isInAdminWhitelist}}" class="menu-group">
+      <view class="menu-item" bindtap="navigateToAdminLogin">
+        <text class="menu-icon">🛠️</text>
+        <text class="menu-title">管理员登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{isAdmin}}" class="menu-group">
+      <view class="menu-item" bindtap="navigateToAdmin">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-title">管理员后台</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="menu-group">
+      <view class="menu-item" bindtap="navigateToAbout">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-title">关于我们</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="navigateToHelp">
+        <text class="menu-icon">❓</text>
+        <text class="menu-title">帮助中心</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loginStatus === 'success'}}" class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <view class="version-info">
+    <text class="version-text">洛克精灵通 v1.0.0</text>
+  </view>
+
+  <feedback-float-button />
+</view>

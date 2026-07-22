@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="header">
+    <text class="title">属性图标管理</text>
+  </view>
+  
+  <!-- 属性列表 -->
+  <view class="property-list">
+    <view wx:for="{{properties}}" wx:key="index" class="property-item">
+      <view class="property-info">
+        <text class="property-name">{{item.name}}</text>
+      </view>
+      <view class="upload-container">
+        <image src="{{item.icon}}" wx:if="{{item.icon}}" class="preview-image" mode="aspectFill"></image>
+        <view class="upload-button" wx:else bindtap="chooseImage" data-index="{{index}}">
+          <text class="upload-text">点击上传图标</text>
+        </view>
+      </view>
+      <button class="btn btn-primary locke-kingdom-button" bindtap="chooseImage" data-index="{{index}}">上传图标</button>
+    </view>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="save-button-container">
+    <button class="btn btn-primary locke-kingdom-button save-button" bindtap="saveProperties">保存所有修改</button>
+  </view>
+</view>

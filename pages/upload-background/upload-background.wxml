@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card">
+    <view class="title">上传背景图</view>
+    
+    <view class="form-item">
+      <view class="form-label">选择图片</view>
+      <view class="uploader">
+        <view class="uploader-item" wx:if="{{!imagePath}}">
+          <button bindtap="chooseImage" class="btn btn-primary">选择图片</button>
+        </view>
+        <view class="uploader-item" wx:else>
+          <image src="{{imagePath}}" mode="aspectFill" />
+          <view class="delete-btn" bindtap="useDefaultImage">默认</view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <button bindtap="uploadImage" class="btn btn-primary" disabled="{{uploading}}">
+        {{uploading ? '上传中...' : '上传到云存储'}}
+      </button>
+    </view>
+    
+    <view class="form-item" wx:if="{{cloudUrl}}">
+      <view class="form-label">云存储链接</view>
+      <view class="cloud-url">
+        <text selectable="true">{{cloudUrl}}</text>
+      </view>
+      <view class="tips">链接已复制到剪贴板，请在 app.wxss 中替换背景图路径</view>
+    </view>
+  </view>
+</view>

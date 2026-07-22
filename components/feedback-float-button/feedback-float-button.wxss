@@ -1,0 +1,182 @@
+.feedback-float-button {
+  position: fixed;
+  bottom: 120rpx;
+  right: 32rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.4);
+  cursor: pointer;
+  z-index: 9999;
+  transition: all 0.3s ease;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.feedback-float-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8rpx 24rpx rgba(74, 107, 255, 0.6);
+  background: linear-gradient(135deg, #6B8BFF, #4A6BFF);
+}
+
+.button-icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.button-text {
+  font-size: 18rpx;
+  color: #fff;
+  font-weight: 500;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 反馈模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 600rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  cursor: pointer;
+}
+
+.form-container {
+  padding: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.textarea {
+  width: 100%;
+  height: 200rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 24rpx;
+  color: #333;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.input {
+  width: 100%;
+  height: 80rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 24rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.submit-button {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 8rpx;
+  margin-top: 16rpx;
+  border: none;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 8rpx 24rpx rgba(74, 107, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.4);
+  }
+}
+
+.feedback-float-button {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 375rpx) {
+  .feedback-float-button {
+    width: 90rpx;
+    height: 90rpx;
+    bottom: 100rpx;
+    right: 24rpx;
+  }
+  
+  .button-icon {
+    font-size: 32rpx;
+  }
+  
+  .button-text {
+    font-size: 16rpx;
+  }
+}

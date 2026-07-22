@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="header">
+    <text class="title">添加幻灯片</text>
+  </view>
+  
+  <form bindsubmit="formSubmit">
+    <!-- 幻灯片图片 -->
+    <view class="form-group">
+      <text class="form-label">幻灯片图片</text>
+      <view class="upload-container">
+        <image src="{{imageUrl}}" wx:if="{{imageUrl}}" class="preview-image" mode="aspectFill"></image>
+        <view class="upload-button" wx:else bindtap="chooseImage">
+          <text class="upload-text">点击上传图片</text>
+        </view>
+      </view>
+      <text class="form-hint">建议尺寸：750x375像素</text>
+    </view>
+    
+    <!-- 排序 -->
+    <view class="form-group">
+      <text class="form-label">排序</text>
+      <input type="number" name="sort" placeholder="输入排序值，数字越小越靠前" class="form-input" value="0"></input>
+    </view>
+    
+    <!-- 提交按钮 -->
+    <view class="form-group">
+      <button formType="submit" class="btn btn-primary locke-kingdom-button submit-button">提交</button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,14 @@
+{
+  "name": "batchDeletePokemons",
+  "version": "1.0.0",
+  "description": "批量删除精灵",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

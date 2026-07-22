@@ -1,0 +1,287 @@
+/* 蛋组管理页面样式 */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #007aff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.egg-group-list {
+  margin-bottom: 30rpx;
+}
+
+.egg-group-card {
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.egg-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.egg-group-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.egg-group-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.pokemon-list {
+  margin-bottom: 15rpx;
+}
+
+.pokemon-names {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15rpx;
+  margin-top: 10rpx;
+}
+
+.edit-button {
+  flex: 1;
+  height: 60rpx;
+  font-size: 24rpx;
+  background-color: #007aff;
+  color: #fff;
+  border-radius: 30rpx;
+  line-height: 60rpx;
+}
+
+.delete-button {
+  flex: 1;
+  height: 60rpx;
+  font-size: 24rpx;
+  background-color: #ff3b30;
+  color: #fff;
+  border-radius: 30rpx;
+  line-height: 60rpx;
+}
+
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.empty-subtitle {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.action-container {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.init-button {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  background-color: #34c759;
+  color: #fff;
+  border-radius: 40rpx;
+  line-height: 80rpx;
+}
+
+.reload-button {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  background-color: #5856d6;
+  color: #fff;
+  border-radius: 40rpx;
+  line-height: 80rpx;
+}
+
+/* 模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 700rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  width: 100%;
+  font-size: 28rpx;
+  padding: 15rpx;
+  border: 1rpx solid #eee;
+  border-radius: 10rpx;
+  background-color: #f9f9f9;
+  height: 60rpx;
+  line-height: 60rpx;
+  display: flex;
+  align-items: center;
+}
+
+.textarea {
+  width: 100%;
+  font-size: 28rpx;
+  padding: 15rpx;
+  border: 1rpx solid #eee;
+  border-radius: 10rpx;
+  background-color: #f9f9f9;
+  min-height: 200rpx;
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.cancel-button {
+  flex: 1;
+  height: 70rpx;
+  font-size: 28rpx;
+  background-color: #f2f2f7;
+  color: #333;
+  border-radius: 35rpx;
+  line-height: 70rpx;
+}
+
+.save-button {
+  flex: 1;
+  height: 70rpx;
+  font-size: 28rpx;
+  background-color: #007aff;
+  color: #fff;
+  border-radius: 35rpx;
+  line-height: 70rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .container {
+    padding: 15rpx;
+  }
+  
+  .title {
+    font-size: 32rpx;
+  }
+  
+  .egg-group-card {
+    padding: 15rpx;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-container {
+    flex-direction: column;
+  }
+  
+  .modal-content {
+    width: 90%;
+  }
+}

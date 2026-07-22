@@ -1,0 +1,154 @@
+<view class="container">
+  <view class="decoration decoration-1"></view>
+  <view class="decoration decoration-2"></view>
+  <view class="decoration decoration-3"></view>
+  
+  <view class="tabs">
+    <view class="tab active">资料</view>
+  </view>
+  
+  <view class="tab-content">
+    <view class="pokemon-image-section">
+      <view wx:if="{{(pokemon && pokemon.imageUrls && pokemon.imageUrls.length > 1)}}" class="pokemon-large-swiper">
+        <swiper indicator-dots="true" autoplay="false" interval="5000" duration="500" circular="true">
+          <swiper-item wx:for="{{isShinyMode && pokemon.shinyImageUrls || pokemon.imageUrls}}" wx:key="index">
+            <image class="pokemon-large-image" src="{{item}}" mode="aspectFit" />
+          </swiper-item>
+        </swiper>
+      </view>
+      <image wx:else class="pokemon-large-image" src="{{(pokemon && (pokemon.image || (pokemon.imageUrls && pokemon.imageUrls[0]))) || '../../../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFit" />
+      
+      <view wx:if="{{pokemon && pokemon.shinyImageUrls && pokemon.shinyImageUrls.length > 0}}" class="shiny-toggle-container">
+        <button class="shiny-toggle-button {{isShinyMode ? 'active' : ''}}" bindtap="toggleShinyMode">
+          <text class="shiny-icon">✨</text>
+          <text class="shiny-text">{{isShinyMode ? '普通形态' : '异色形态'}}</text>
+        </button>
+      </view>
+    </view>
+    
+    <view class="pokemon-info">
+      <view class="pokemon-details">
+        <text class="pokemon-name">{{(pokemon && pokemon.name) || '圣剑骑士'}}</text>
+        <text class="pokemon-id">#{{(pokemon && pokemon.id) || '001'}}</text>
+        <view class="pokemon-type">
+          <view wx:for="{{(pokemon && pokemon.typeIcons) || []}}" wx:key="index" class="type-icon">
+            <image src="{{item}}" mode="aspectFill" />
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="total-stats">
+      <text class="total-stats-value">{{(pokemon && pokemon.totalStats) || '920'}}</text>
+      <text class="total-stats-label">总种族值</text>
+    </view>
+    
+    <view class="ability-section">
+      <text class="section-title">能力值</text>
+      
+      <view class="ability-item">
+        <text class="ability-name">生命</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar life" style="width: {{((pokemon && pokemon.life) || 187) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.life) || '187'}}</text>
+      </view>
+      
+      <view class="ability-item">
+        <text class="ability-name">物攻</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar attack" style="width: {{((pokemon && pokemon.attack) || 154) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.attack) || '154'}}</text>
+      </view>
+      
+      <view class="ability-item">
+        <text class="ability-name">魔攻</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar spattack" style="width: {{((pokemon && pokemon.spattack) || 148) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.spattack) || '148'}}</text>
+      </view>
+      
+      <view class="ability-item">
+        <text class="ability-name">物防</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar defense" style="width: {{((pokemon && pokemon.defense) || 183) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.defense) || '183'}}</text>
+      </view>
+      
+      <view class="ability-item">
+        <text class="ability-name">魔防</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar spdefense" style="width: {{((pokemon && pokemon.spdefense) || 183) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.spdefense) || '183'}}</text>
+      </view>
+      
+      <view class="ability-item">
+        <text class="ability-name">速度</text>
+        <view class="ability-bar-container">
+          <view class="ability-bar speed" style="width: {{((pokemon && pokemon.speed) || 65) / 255 * 100}}%"></view>
+        </view>
+        <text class="ability-value">{{(pokemon && pokemon.speed) || '65'}}</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{pokemon && pokemon.personality}}" class="recommendation-section">
+      <text class="section-title">性格推荐</text>
+      <view class="personality-container">
+        <view wx:for="{{pokemon.personalityList}}" wx:key="index" class="personality-item">
+          <view wx:if="{{item.type === 'personality'}}" class="personality-text">
+            <text>{{item.name}} {{item.increase}}</text>
+            <text class="arrow-up">⬆</text>
+            <text>{{item.decrease}}</text>
+            <text class="arrow-down">⬇</text>
+          </view>
+          <text wx:else class="personality-text">
+            {{item.value}}
+          </text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{pokemon && pokemon.ivRecommendationList && pokemon.ivRecommendationList.length > 0}}" class="recommendation-section">
+      <text class="section-title">个体值推荐</text>
+      <view class="iv-container">
+        <view wx:for="{{pokemon.ivRecommendationList}}" wx:key="index" class="iv-item">
+          <text class="iv-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{pokemon && pokemon.evolutionMethod}}" class="recommendation-section">
+      <text class="section-title">进化方式</text>
+      <view class="recommendation-content">
+        <text class="recommendation-text">{{pokemon.evolutionMethod}}</text>
+      </view>
+    </view>
+    
+    <view class="trait-section">
+      <text class="section-title">特性</text>
+      <view class="trait-item">
+        <view class="trait-icon"></view>
+        <view class="trait-info">
+          <text class="trait-name">{{(pokemon && pokemon.traitName) || '宝剑王牌'}}</text>
+          <text class="trait-description" wx:if="{{(pokemon && pokemon.traitDescription) || (!pokemon)}}">{{(pokemon && pokemon.traitDescription) || '仅可使用1号和3号位技能。'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="show-section">
+      <view class="show-header">
+        <text class="section-title">晒精灵</text>
+        <button class="show-button" bindtap="navigateToPokemonShow" data-id="{{pokemon.id}}" data-name="{{pokemon.name}}">
+          去晒精灵
+        </button>
+      </view>
+      <view class="show-preview">
+        <text class="show-hint">分享你的精灵，获取点赞，登上排行榜！</text>
+      </view>
+    </view>
+  </view>
+</view>

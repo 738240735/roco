@@ -1,0 +1,9 @@
+{
+  "name": "manageAbout",
+  "version": "1.0.0",
+  "description": "管理关于我们信息",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="card">
+    <view class="profile-header">
+      <button 
+        class="avatar-container" 
+        open-type="chooseAvatar" 
+        bindchooseavatar="chooseAvatar"
+      >
+        <image src="{{userInfo.avatarUrl || '/images/99a03e02abfafb51f4302a1897ec95fd.jpg'}}" class="avatar-image" />
+        <view class="avatar-edit">
+          <text class="avatar-edit-text">更换</text>
+        </view>
+      </button>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" type="nickname" value="{{userInfo.nickName}}" placeholder="点击输入微信昵称" bindinput="onNickNameChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">游戏ID</text>
+      <input class="form-input" value="{{userInfo.gameId || ''}}" placeholder="请输入游戏ID" bindinput="onGameIdChange" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">个人简介</text>
+      <textarea class="form-textarea" value="{{userInfo.bio || ''}}" placeholder="请输入个人简介" maxlength="200" bindinput="onBioChange" />
+    </view>
+    
+    <button class="btn btn-primary locke-kingdom-button" bindtap="saveProfile">保存资料</button>
+  </view>
+</view>

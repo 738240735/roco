@@ -1,0 +1,599 @@
+/* 全局样式 */
+.container {
+  min-height: 100vh;
+  padding: 0;
+  position: relative;
+  z-index: 0;
+}
+
+/* 背景图样式 */
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+/* 阵容详情容器 */
+.team-detail {
+  padding: 32rpx;
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 顶部标题区 */
+.team-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 36rpx;
+}
+
+.team-name {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  line-height: 1.2;
+}
+
+.team-badges {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.team-badge {
+  font-size: 20rpx;
+  color: white;
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(74, 107, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.team-badge:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(74, 107, 255, 0.4);
+}
+
+/* 通用 section 样式 */
+.section {
+  margin-bottom: 36rpx;
+}
+
+.card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1rpx solid #e0e0e0;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4A6BFF, #6B8BFF);
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.card:hover {
+  transform: translateY(-6rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+  border-color: #4A6BFF;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 28rpx;
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+/* 阵容描述 */
+.description-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* 精灵搭配 */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300rpx, 1fr));
+  gap: 28rpx;
+}
+
+.pokemon-card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  animation: slideIn 0.6s ease-out forwards;
+  opacity: 0;
+  border: 1rpx solid #e0e0e0;
+  padding: 12rpx;
+  min-height: 320rpx;
+  position: relative;
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4A6BFF, #6B8BFF);
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.pokemon-card-inner {
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.pokemon-card:nth-child(1) { animation-delay: 0.1s; }
+.pokemon-card:nth-child(2) { animation-delay: 0.2s; }
+.pokemon-card:nth-child(3) { animation-delay: 0.3s; }
+.pokemon-card:nth-child(4) { animation-delay: 0.4s; }
+.pokemon-card:nth-child(5) { animation-delay: 0.5s; }
+.pokemon-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pokemon-card:hover {
+  transform: translateY(-8rpx);
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.18);
+  border-color: #4A6BFF;
+}
+
+/* 精灵头部 */
+.pokemon-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.pokemon-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 2rpx solid #e0e0e0;
+  background: #f8f9fa;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.pokemon-card:hover .pokemon-avatar {
+  transform: scale(1.05);
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.15);
+}
+
+.pokemon-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.pokemon-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  transition: color 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-name {
+  color: #4A6BFF;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.type-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid #e0e0e0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.type-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.type-text {
+  font-size: 14rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.type-icon:hover {
+  transform: scale(1.1);
+  border-color: #4A6BFF;
+  box-shadow: 0 4rpx 12rpx rgba(74, 107, 255, 0.3);
+}
+
+/* 性格与血脉 */
+.pokemon-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  font-size: 18rpx;
+  color: #666;
+  padding: 16rpx;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 12rpx;
+  border-left: 4rpx solid #4A6BFF;
+}
+
+.stat-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.bloodline-icon {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 2rpx solid #e0e0e0;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* 技能 */
+.skill-section {
+  margin-top: 12rpx;
+  padding: 16rpx;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 12rpx;
+  border-left: 4rpx solid #4A6BFF;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12rpx;
+}
+
+.skill-item {
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  font-size: 16rpx;
+  color: #333;
+  text-align: center;
+  border: 1rpx solid #e0e0e0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.skill-item:hover {
+  transform: translateY(-3rpx);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+  border-color: #4A6BFF;
+  background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+}
+
+/* 使用技巧 */
+.tips-text {
+  font-size: 24rpx;
+  color: #333;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 36rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 20rpx;
+  box-shadow: 0 -6rpx 24rpx rgba(0, 0, 0, 0.12);
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.action-button {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+.share-button {
+  background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+  color: #333;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.share-button:hover {
+  background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.save-button {
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.3);
+}
+
+.save-button:hover {
+  background: linear-gradient(135deg, #6B8BFF, #4A6BFF);
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(74, 107, 255, 0.4);
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.loading-spinner {
+  width: 96rpx;
+  height: 96rpx;
+  border: 8rpx solid #f3f3f3;
+  border-top: 8rpx solid #4A6BFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.3);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 错误状态 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  gap: 28rpx;
+  text-align: center;
+  padding: 0 32rpx;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.error-icon {
+  font-size: 120rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.error-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #ff4d4f;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+.error-subtitle {
+  font-size: 24rpx;
+  color: #666;
+  max-width: 80%;
+  line-height: 1.5;
+}
+
+.retry-button {
+  height: 88rpx;
+  padding: 0 48rpx;
+  border-radius: 44rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  background: linear-gradient(135deg, #4A6BFF, #6B8BFF);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 16rpx rgba(74, 107, 255, 0.3);
+  text-shadow: 1rpx 1rpx 2rpx rgba(0, 0, 0, 0.1);
+}
+
+.retry-button:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(74, 107, 255, 0.4);
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 750rpx) {
+  .team-detail {
+    padding: 24rpx;
+  }
+  
+  .team-name {
+    font-size: 34rpx;
+  }
+  
+  .section-title {
+    font-size: 28rpx;
+  }
+  
+  .pokemon-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24rpx;
+  }
+  
+  .pokemon-card {
+    min-height: 300rpx;
+  }
+  
+  .pokemon-card-inner {
+    padding: 20rpx;
+    gap: 16rpx;
+  }
+  
+  .pokemon-avatar {
+    width: 90rpx;
+    height: 90rpx;
+  }
+  
+  .pokemon-name {
+    font-size: 24rpx;
+  }
+  
+  .action-buttons {
+    gap: 20rpx;
+    padding: 24rpx;
+  }
+  
+  .action-button {
+    height: 80rpx;
+    font-size: 24rpx;
+  }
+}
+
+@media screen and (max-width: 375rpx) {
+  .team-detail {
+    padding: 20rpx;
+  }
+  
+  .team-name {
+    font-size: 32rpx;
+  }
+  
+  .section-title {
+    font-size: 26rpx;
+  }
+  
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+    gap: 20rpx;
+  }
+  
+  .pokemon-card {
+    min-height: 280rpx;
+  }
+  
+  .pokemon-card-inner {
+    padding: 16rpx;
+    gap: 12rpx;
+  }
+  
+  .pokemon-avatar {
+    width: 80rpx;
+    height: 80rpx;
+  }
+  
+  .pokemon-name {
+    font-size: 22rpx;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 16rpx;
+  }
+  
+  .action-button {
+    height: 76rpx;
+    font-size: 24rpx;
+  }
+}

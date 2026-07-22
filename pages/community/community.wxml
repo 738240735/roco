@@ -1,0 +1,46 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索社区帖子" bindinput="onSearch" />
+    <button style="margin-left: 16rpx;">搜索</button>
+  </view>
+  
+  <!-- 发布按钮 -->
+  <view style="margin-bottom: 16rpx;">
+    <button class="btn btn-primary" bindtap="navigateToPublish">发布帖子</button>
+  </view>
+  
+  <!-- 帖子列表 -->
+  <view class="card" wx:for="{{posts}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+    <view style="display: flex; margin-bottom: 16rpx;">
+      <image src="{{item.avatar}}" style="width: 80rpx; height: 80rpx; border-radius: 50%; margin-right: 16rpx;" />
+      <view style="flex: 1;">
+        <text style="font-size: 32rpx; font-weight: bold; margin-bottom: 8rpx; display: block;">{{item.username}}</text>
+        <text style="font-size: 24rpx; color: #999;">{{item.createTime}}</text>
+      </view>
+    </view>
+    <text style="font-size: 32rpx; margin-bottom: 16rpx; display: block;">{{item.content}}</text>
+    <view class="uploader" wx:if="{{item.images && item.images.length > 0}}">
+      <view class="uploader-item" wx:for="{{item.images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view style="display: flex; justify-content: space-around; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #eee;">
+      <view style="display: flex; align-items: center;" bindtap="like" data-id="{{item.id}}">
+        <image src="../../images/like.png" style="width: 32rpx; height: 32rpx; margin-right: 8rpx;" />
+        <text style="font-size: 24rpx; color: #999;">{{item.likes}}</text>
+      </view>
+      <view style="display: flex; align-items: center;" bindtap="comment" data-id="{{item.id}}">
+        <image src="../../images/comment.png" style="width: 32rpx; height: 32rpx; margin-right: 8rpx;" />
+        <text style="font-size: 24rpx; color: #999;">{{item.comments}}</text>
+      </view>
+      <view style="display: flex; align-items: center;" bindtap="share" data-id="{{item.id}}">
+        <image src="../../images/share.png" style="width: 32rpx; height: 32rpx; margin-right: 8rpx;" />
+        <text style="font-size: 24rpx; color: #999;">分享</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载更多 -->
+  <view class="load-more" bindtap="loadMore">加载更多</view>
+</view>

@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text class="header-title">我的晒图</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content">
+    <!-- 加载中状态 -->
+    <view wx:if="{{loading}}" class="loading-state">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 晒图列表 -->
+    <view wx:else class="shows-list">
+      <view wx:for="{{shows}}" wx:key="index" class="show-item">
+        <view class="show-image-wrapper">
+          <image src="{{item.fileID}}" mode="aspectFill" class="show-image" bindtap="previewImage" data-index="{{index}}" />
+          <view class="like-info">
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-count">{{item.likes}}</text>
+          </view>
+        </view>
+        <view class="show-info">
+          <view class="pokemon-info">
+            <text class="pokemon-name">{{item.pokemonName}}</text>
+            <text class="show-date">{{item.createdAt}}</text>
+          </view>
+          <text wx:if="{{item.description}}" class="show-description">{{item.description}}</text>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{shows.length === 0}}" class="empty-state">
+        <view class="empty-icon-container">
+          <text class="empty-icon">📷</text>
+        </view>
+        <text class="empty-text">还没有晒精灵</text>
+        <text class="empty-subtext">去精灵详情页分享你的精灵吧！</text>
+      </view>
+    </view>
+  </view>
+</view>

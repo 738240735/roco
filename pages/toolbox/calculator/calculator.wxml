@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 计算器部分 -->
+  <view class="calculator-section">
+    <view class="section-title">计算器</view>
+    
+    <!-- 使用技能精灵属性选择 -->
+    <view class="form-item">
+      <view class="form-label">使用技能精灵属性</view>
+      <view class="select-box" bindtap="showAttackTypePicker">
+        <text class="select-text">{{attackType || '请选择 ~'}}</text>
+      </view>
+    </view>
+    
+    <!-- 遭受攻击精灵属性选择 -->
+    <view class="form-item">
+      <view class="form-label">遭受攻击精灵属性</view>
+      <view class="select-box" bindtap="showDefenseTypePicker">
+        <text class="select-text">{{defenseType || '请选择 ~'}}</text>
+      </view>
+    </view>
+    
+    <!-- 伤害结果 -->
+    <view class="result-box">
+      <view class="form-label">伤害结果</view>
+      <view class="result-text">{{relationText || '等待选择中'}}</view>
+    </view>
+  </view>
+  
+  <!-- 属性列表部分 -->
+  <view class="property-section">
+    <view class="section-title">属性列表 <text class="section-subtitle">点击可查看对应属性克制关系</text></view>
+    <view class="property-grid">
+      <view class="property-item" bindtap="selectProperty" data-type="{{item}}" wx:for="{{properties}}" wx:key="index">
+        <view class="property-icon">
+          <image src="{{item.icon}}" mode="aspectFill"></image>
+        </view>
+        <text class="property-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+
+  
+
+  
+  <!-- 属性选择器弹窗 -->
+  <view wx:if="{{showPicker}}" class="picker-overlay" bindtap="hidePicker"></view>
+  <view wx:if="{{showPicker}}" class="property-picker">
+    <view class="picker-header">
+      <text class="picker-title">属性选择</text>
+      <text class="picker-close" bindtap="hidePicker">×</text>
+    </view>
+    <view class="picker-content">
+      <view class="property-grid">
+        <view class="property-item" bindtap="selectPropertyFromPicker" data-index="{{index}}" wx:for="{{properties}}" wx:key="index">
+          <view class="property-icon">
+            <image src="{{item.icon}}" mode="aspectFill"></image>
+          </view>
+          <text class="property-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

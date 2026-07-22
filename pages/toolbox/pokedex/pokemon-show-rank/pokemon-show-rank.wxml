@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 排行榜区域 -->
+  <view class="rank-section">
+    <view class="rank-header">
+      <text class="rank-title">精灵晒图排行榜</text>
+      <text class="rank-subtitle">{{pokemonName}}</text>
+    </view>
+    
+    <view class="rank-list">
+      <view wx:for="{{rankList}}" wx:key="index" class="rank-item" wx:for-index="idx">
+        <view class="rank-number">
+          <view wx:if="{{idx < 3}}" class="top-rank-badge rank-badge-{{idx + 1}}">
+            <text class="top-rank">{{idx + 1}}</text>
+            <text class="rank-icon">{{idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'}}</text>
+          </view>
+          <view wx:else class="normal-rank-badge">
+            <text class="normal-rank">{{idx + 1}}</text>
+          </view>
+        </view>
+        <view class="rank-image-wrapper">
+          <image class="rank-image" src="{{item.fileID}}" mode="aspectFill" bindtap="previewImage" data-index="{{idx}}" />
+          <view class="image-overlay">
+            <view class="like-info">
+              <text class="like-icon">❤️</text>
+              <text class="like-count">{{item.likes}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="rank-info">
+          <text class="user-name">{{item.userName}}</text>
+          <text class="pokemon-name">{{item.pokemonName}}</text>
+          <text wx:if="{{item.description}}" class="rank-description">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{rankList.length === 0}}" class="empty-state">
+      <view class="empty-icon-container">
+        <text class="empty-icon">🏆</text>
+      </view>
+      <text class="empty-text">还没有晒精灵，快来分享你的精灵吧！</text>
+      <text class="empty-subtext">获得最多点赞的精灵将登上排行榜</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,125 @@
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+}
+
+.card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  text-align: center;
+  color: #333;
+  border-bottom: 2rpx solid #f0f0f0;
+  padding-bottom: 20rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  font-weight: bold;
+}
+
+.form-value {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+  background-color: #f9f9f9;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #ddd;
+  min-height: 80rpx;
+  display: flex;
+  align-items: flex-start;
+}
+
+.pokemon-list {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  background-color: #f9f9f9;
+}
+
+.pokemon-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx dashed #ddd;
+}
+
+.pokemon-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.pokemon-image-upload {
+  margin-right: 15rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pokemon-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  background-color: #f0f0f0;
+  margin-bottom: 8rpx;
+}
+
+.pokemon-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pokemon-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.pokemon-role {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+}
+
+.back-button {
+  flex: 1;
+  margin-right: 20rpx;
+  border: 1rpx solid #ddd;
+  color: #666;
+  background-color: white;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.edit-button {
+  flex: 1;
+  background-color: #1989fa;
+  color: white;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}

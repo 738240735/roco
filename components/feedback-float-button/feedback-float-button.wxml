@@ -1,0 +1,37 @@
+<view class="feedback-float-button" bindtap="toggleFeedbackModal">
+  <text class="button-icon">💬</text>
+  <text class="button-text">反馈</text>
+</view>
+
+<!-- 反馈模态框 -->
+<view wx:if="{{showFeedbackModal}}" class="modal-overlay" bindtap="toggleFeedbackModal"></view>
+<view wx:if="{{showFeedbackModal}}" class="modal-container">
+  <view class="modal-header">
+    <text class="modal-title">用户反馈</text>
+    <view class="modal-close" bindtap="toggleFeedbackModal">×</view>
+  </view>
+  
+  <view class="form-container">
+    <view class="form-item">
+      <view class="form-label">反馈类型</view>
+      <radio-group class="radio-group" bindchange="onTypeChange">
+        <label class="radio-item" wx:for="{{feedbackTypes}}" wx:key="index">
+          <radio value="{{item}}" checked="{{feedbackType === item}}" />
+          <text>{{item}}</text>
+        </label>
+      </radio-group>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">反馈内容</view>
+      <textarea class="textarea" placeholder="请详细描述您的问题或建议..." bindinput="onContentChange" value="{{content}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">联系方式</view>
+      <input class="input" placeholder="请留下您的联系方式，以便我们回复" bindinput="onContactChange" value="{{contact}}" />
+    </view>
+    
+    <button class="submit-button" bindtap="submitFeedback">提交反馈</button>
+  </view>
+</view>

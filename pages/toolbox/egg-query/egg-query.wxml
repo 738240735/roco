@@ -1,0 +1,63 @@
+<view class="container">
+
+  
+  <view class="form-card">
+    <view class="form-header">
+      <text class="form-title">你的精灵蛋信息</text>
+      <image class="egg-icon" src="../../../../images/egg.png" mode="aspectFit" />
+    </view>
+    
+    <view class="input-row">
+      <view class="input-group">
+        <image class="input-icon" src="../../../../images/ruler.png" mode="aspectFit" />
+        <input class="form-input" type="digit" placeholder="请输入精灵蛋尺寸" bindinput="onSizeChange" value="{{size}}" />
+        <text class="input-unit">m</text>
+      </view>
+      
+      <view class="input-group">
+        <image class="input-icon" src="../../../../images/weight.png" mode="aspectFit" />
+        <input class="form-input" type="digit" placeholder="请输入精灵蛋重量" bindinput="onWeightChange" value="{{weight}}" />
+        <text class="input-unit">kg</text>
+      </view>
+    </view>
+    
+    <button class="query-button" bindtap="queryPokemon">反查精灵</button>
+    
+
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">查询中...</text>
+  </view>
+  
+  <!-- 查询结果 -->
+  <view class="result-card" wx:elif="{{!loading && result.length > 0}}">
+    <view class="result-header">
+      <text class="result-title">可能孵化的精灵</text>
+      <text class="feedback-link" bindtap="feedbackResult">点击反馈结果</text>
+    </view>
+    
+
+    
+    <text class="model-tip">推测模型持续优化中，供参考</text>
+    
+    <!-- 卡片视图 -->
+    <view class="pokemon-grid">
+      <view class="pokemon-card" wx:for="{{result}}" wx:key="index">
+        <text class="pokemon-percent">{{item.percent}}%</text>
+        <image class="pokemon-image" src="{{item.image || '../../../../images/pokemon-default.png'}}" mode="aspectFit" />
+        <text class="pokemon-number">#{{item.displayNumber}}</text>
+        <text class="pokemon-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无结果状态 -->
+  <view class="empty-container" wx:elif="{{!loading && result.length === 0 && hasSearched}}">
+    <view class="empty-icon">🥚</view>
+    <text class="empty-title">未找到匹配的精灵</text>
+    <text class="empty-subtitle">请尝试调整尺寸和重量范围</text>
+  </view>
+</view>

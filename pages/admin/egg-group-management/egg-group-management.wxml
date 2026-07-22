@@ -1,0 +1,115 @@
+<view class="container">
+  <view class="header">
+    <text class="title">蛋组管理</text>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text style="font-size: 28rpx; color: #666; margin-top: 24rpx;">加载中...</text>
+  </view>
+  
+  <!-- 蛋组列表 -->
+  <view wx:elif="{{!loading && eggGroups.length > 0}}" class="egg-group-list">
+    <view class="egg-group-card" wx:for="{{eggGroups}}" wx:key="_id">
+      <view class="egg-group-header">
+        <text class="egg-group-name">{{item.name}}</text>
+        <text class="egg-group-count">{{item.pokemons.length}} 个精灵</text>
+      </view>
+      
+      <view class="pokemon-list">
+        <text class="pokemon-names">{{item.pokemons.join('、')}}</text>
+      </view>
+      
+      <view class="action-buttons">
+        <button 
+          class="edit-button" 
+          bindtap="openEditModal" 
+          data-group="{{item}}"
+        >
+          编辑
+        </button>
+        <button 
+          class="delete-button" 
+          bindtap="deleteEggGroup" 
+          data-group="{{item}}"
+        >
+          删除
+        </button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无数据状态 -->
+  <view wx:else class="empty-container">
+    <view class="empty-icon">🥚</view>
+    <text class="empty-title">未加载到蛋组数据</text>
+    <text class="empty-subtitle">请点击下方按钮初始化数据</text>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-container">
+    <button 
+      class="init-button" 
+      bindtap="initEggGroups"
+      disabled="{{loading}}"
+    >
+      初始化蛋组数据
+    </button>
+    <button 
+      class="reload-button" 
+      bindtap="reload"
+      disabled="{{loading}}"
+    >
+      重新加载
+    </button>
+  </view>
+  
+  <!-- 编辑模态框 -->
+  <view wx:if="{{showEditModal}}" class="modal-overlay" bindtap="closeEditModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">编辑蛋组</text>
+        <text class="modal-close" bindtap="closeEditModal">✕</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">蛋组名称</text>
+        <input 
+          class="input" 
+          placeholder="请输入蛋组名称" 
+          value="{{newGroupName}}"
+          bindinput="onGroupNameInput"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">精灵列表</text>
+        <textarea 
+          class="textarea" 
+          placeholder="请输入精灵名称，用逗号分隔" 
+          value="{{newPokemons}}"
+          bindinput="onPokemonsInput"
+          auto-height
+        />
+      </view>
+      
+      <view class="modal-buttons">
+        <button 
+          class="cancel-button" 
+          bindtap="closeEditModal"
+        >
+          取消
+        </button>
+        <button 
+          class="save-button" 
+          bindtap="saveEdit"
+          loading="{{loading}}"
+          disabled="{{loading}}"
+        >
+          保存
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

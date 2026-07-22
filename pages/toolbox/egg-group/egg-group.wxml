@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="header">
+    <view class="title">精灵蛋组</view>
+    <view class="subtitle">查看不同蛋组的精灵</view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 蛋组列表 -->
+  <view class="egg-group-list" wx:elif="{{!loading && eggGroups.length > 0}}">
+    <view class="egg-group-card" wx:for="{{eggGroups}}" wx:key="index">
+      <view class="egg-group-header">
+        <text class="egg-group-name">{{item.name}}</text>
+        <text class="egg-group-count">{{item.pokemons.length}} 个精灵</text>
+      </view>
+      
+      <view class="pokemon-grid">
+        <view class="pokemon-item" wx:for="{{item.pokemons}}" wx:key="index">
+          <image class="pokemon-image" src="{{item.imageUrl || '../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFill" />
+          <text class="pokemon-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无数据状态 -->
+  <view class="empty-container" wx:else>
+    <view class="empty-icon">🥚</view>
+    <text class="empty-title">未加载到蛋组数据</text>
+    <text class="empty-subtitle">请稍后重试</text>
+  </view>
+</view>

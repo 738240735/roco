@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card">
+    <view class="title">阵容管理</view>
+    <view class="action-bar">
+      <button class="add-button" bindtap="navigateToAdd">添加阵容</button>
+    </view>
+    
+    <view class="team-list">
+      <view class="team-item" wx:for="{{teams}}" wx:key="_id" bindtap="navigateToDetail" data-id="{{item._id}}">
+        <view class="team-info">
+          <view class="team-name">{{item.name}}</view>
+          <view class="team-type">{{item.type}}</view>
+          <view class="team-description">{{item.description}}</view>
+        </view>
+        <view class="team-actions">
+          <button class="edit-button" catchtap="navigateToEdit" data-id="{{item._id}}">编辑</button>
+          <button class="delete-button" catchtap="deleteTeam" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <view class="empty" wx:else-if="!loading && teams.length === 0">暂无阵容数据</view>
+  </view>
+</view>

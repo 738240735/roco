@@ -1,0 +1,89 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 阵容详情 -->
+  <view class="team-detail" wx:elif="{{team && (team.name || team.description || team.pokemons)}}">
+
+    
+    <!-- 顶部标题区 -->
+    <view class="team-header">
+      <text class="team-name">{{team.name}}</text>
+    </view>
+    
+    <!-- 核心内容区 -->
+    <view class="section card">
+      <text class="section-title">打法简介</text>
+      <text class="description-text">{{team.description || '开局迪莫开盾，利用回血机制站桩输出。遇到水系Boss直接换水灵破防。'}}</text>
+    </view>
+    
+    <!-- 精灵列表区 -->
+    <view class="section">
+      <text class="section-title">精灵列表</text>
+      <view class="pokemon-grid">
+        <view class="pokemon-card" wx:for="{{team.pokemons || [
+          {name: '皇家迪莫', nature: '固执', iv: '物攻252 / 速度252 / 精力6', skill: '技能1,技能2,技能3,技能4', type: '光', subtype: '', bloodline: '光', bloodlineEffect: '生命+10,物攻+10,速度+10'},
+          {name: '大天使', nature: '开朗', iv: '精力252 / 防御128 / 魔抗128', skill: '技能1,技能2,技能3,技能4', type: '光', subtype: '翼', bloodline: '光', bloodlineEffect: '生命+10,魔攻+10,速度+10'}
+        ]}}" wx:key="index">
+
+          <view class="pokemon-card-inner">
+            <!-- 精灵头部 -->
+            <view class="pokemon-header">
+              <image class="pokemon-avatar" src="{{item.imageUrl || '../../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFill" />
+              <view class="pokemon-info">
+                <text class="pokemon-name">{{item.name}}</text>
+                <view class="pokemon-types">
+                  <view class="type-icon" wx:if="{{item.type}}">
+                    <image wx:if="{{propertyIcons[item.type]}}" src="{{propertyIcons[item.type]}}" mode="aspectFit" />
+                    <text wx:else class="type-text">{{item.type}}</text>
+                  </view>
+                  <view class="type-icon" wx:if="{{item.subtype}}">
+                    <image wx:if="{{propertyIcons[item.subtype]}}" src="{{propertyIcons[item.subtype]}}" mode="aspectFit" />
+                    <text wx:else class="type-text">{{item.subtype}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 性格与血脉 -->
+            <view class="pokemon-stats">
+              <text class="stat-item">性格：{{item.nature || '开朗'}}</text>
+              <view class="stat-item" wx:if="{{item.bloodline}}">
+                <text>血脉：</text>
+                <image wx:if="{{propertyIcons[item.bloodline]}}" class="bloodline-icon" src="{{propertyIcons[item.bloodline]}}" mode="aspectFit" />
+                <image wx:elif="{{item.bloodline === '首领'}}" class="bloodline-icon" src="/images/leader-icon.png" mode="aspectFit" />
+                <text wx:else>{{item.bloodline}}</text>
+              </view>
+              <text class="stat-item" wx:if="{{item.iv}}">个体值：{{item.iv}}</text>
+            </view>
+            
+            <!-- 技能 -->
+            <view class="skill-section">
+              <view class="skill-grid">
+                <view class="skill-item" wx:for="{{item.skillsArray || ['技能1', '技能2', '技能3', '技能4']}}" wx:key="index" wx:for-item="skill">
+                  {{skill}}
+                </view>
+              </view>
+            </view>
+
+          </view>
+        </view>
+      </view>
+    </view>
+    
+  </view>
+  
+  <!-- 错误状态 -->
+  <view class="error-container" wx:else>
+    <view class="error-icon">❌</view>
+    <text class="error-title">加载失败</text>
+    <text class="error-subtitle">请稍后重试</text>
+    <button class="retry-button" bindtap="loadTeamDetail">重新加载</button>
+  </view>
+
+  <!-- 反馈悬浮按钮 -->
+  <feedback-float-button />
+</view>

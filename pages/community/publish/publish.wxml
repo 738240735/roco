@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card">
+    <view class="title">发布帖子</view>
+    
+    <!-- 内容输入 -->
+    <view class="form-item">
+      <view class="form-label">内容</view>
+      <textarea class="form-textarea" placeholder="请输入帖子内容" bindinput="onContentChange" />
+    </view>
+    
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <view class="form-label">图片</view>
+      <view class="uploader">
+        <view class="uploader-item" wx:for="{{images}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="uploader-item" bindtap="uploadImage" wx:if="{{images.length < 9}}">
+          <text style="font-size: 48rpx; color: #999;">+</text>
+        </view>
+      </view>
+      <text style="font-size: 24rpx; color: #999; margin-top: 8rpx; display: block;">最多上传9张图片</text>
+    </view>
+    
+    <!-- 提交按钮 -->
+    <view style="margin-top: 24rpx;">
+      <button class="btn btn-primary" bindtap="submit">发布帖子</button>
+    </view>
+  </view>
+</view>

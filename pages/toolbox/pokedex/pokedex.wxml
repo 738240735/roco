@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="输入精灵名称或序号搜索" bindinput="onSearch" />
+    <button style="margin-left: 16rpx;">搜索</button>
+  </view>
+  
+  <!-- 属性筛选 -->
+  <view class="property-filter">
+    <view class="property-grid">
+      <view class="property-item" wx:for="{{properties}}" wx:key="index" bindtap="filterByType" data-type="{{item.name === '普通' ? 'normal' : item.name === '草' ? 'grass' : item.name === '火' ? 'fire' : item.name === '水' ? 'water' : item.name === '光' ? 'light' : item.name === '地' ? 'ground' : item.name === '冰' ? 'ice' : item.name === '龙' ? 'dragon' : item.name === '电' ? 'electric' : item.name === '毒' ? 'poison' : item.name === '虫' ? 'bug' : item.name === '武' ? 'fighting' : item.name === '翼' ? 'flying' : item.name === '萌' ? 'fairy' : item.name === '幽' ? 'ghost' : item.name === '恶' ? 'dark' : item.name === '机械' ? 'steel' : item.name === '首领' ? 'leader' : 'psychic'}}">
+        <view class="property-icon">
+          <image src="{{item.icon}}" mode="aspectFill"></image>
+        </view>
+        <text class="property-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading && filteredPokemons.length === 0}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100rpx;">
+    <view style="width: 60rpx; height: 60rpx; border: 4rpx solid #ccc; border-top-color: #007bff; border-radius: 50%; animation: spin 1s linear infinite;"></view>
+    <text style="margin-top: 20rpx; color: #999;">加载中...</text>
+  </view>
+
+  <!-- 精灵列表 -->
+  <view wx:if="{{filteredPokemons.length > 0}}" class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 16rpx;">
+    <view class="grid-item" wx:for="{{filteredPokemons}}" wx:key="index" bindtap="navigateToPokemonDetail" data-id="{{item.id}}" data-name="{{item.name}}" style="background: #fff; border-radius: 16rpx; padding: 16rpx; display: flex; flex-direction: column; align-items: center; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);">
+      <image style="width: 120rpx; height: 120rpx; margin-bottom: 8rpx; border-radius: 50%; background: #f5f5f5;" src="{{item.image || '../../images/edbc5ee2ef381f3f2968476f5158c3c2.jpg'}}" mode="aspectFill" />
+      <text style="font-size: 28rpx; font-weight: bold; color: #333; margin-top: 8rpx;">{{item.name}}</text>
+      <text style="font-size: 22rpx; color: #999; margin-top: 4rpx;">#{{item.id}}</text>
+      <text style="font-size: 20rpx; color: #ff6b6b; margin-top: 4rpx;">资质: {{item.quality}}</text>
+      <view style="display: flex; flex-wrap: wrap; margin-top: 8rpx; justify-content: center;">
+        <view wx:for="{{item.typeIcons}}" wx:for-item="icon" wx:key="index" style="margin: 2rpx;" wx:if="{{icon !== ''}}">
+          <view class="property-icon" style="width: 40rpx; height: 40rpx;">
+            <image src="{{icon}}" mode="aspectFill"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分页组件 -->
+  <view id="pagination" wx:if="{{filteredPokemons.length > 0 && totalPages > 1}}" class="pagination">
+    <view class="page-btn {{page === 1 ? 'disabled' : ''}}" bindtap="goToFirst">首页</view>
+    <view class="page-btn {{page === 1 ? 'disabled' : ''}}" bindtap="goToPrev">上一页</view>
+    <view class="page-info">{{page}} / {{totalPages}} (共{{total}}个)</view>
+    <view class="page-btn {{page === totalPages ? 'disabled' : ''}}" bindtap="goToNext">下一页</view>
+    <view class="page-btn {{page === totalPages ? 'disabled' : ''}}" bindtap="goToLast">末页</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && filteredPokemons.length === 0}}" style="display: flex; flex-direction: column; align-items: center; padding: 100rpx;">
+    <text style="color: #999;">暂无精灵数据</text>
+  </view>
+
+  <!-- 反馈悬浮按钮 -->
+  <feedback-float-button />
+
+</view>

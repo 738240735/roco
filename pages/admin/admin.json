@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "管理员后台",
+  "navigationBarBackgroundColor": "#fff",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

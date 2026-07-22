@@ -1,0 +1,212 @@
+<view class="container">
+  <!-- 装饰元素 -->
+  <view class="decoration decoration-1"></view>
+  <view class="decoration decoration-2"></view>
+  <view class="decoration decoration-3"></view>
+
+  <!-- 管理员标题 -->
+  <view class="admin-header">
+    <text class="admin-title">管理员后台</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card stat-users">
+      <text class="stat-number">{{stats.totalUsers}}</text>
+      <text class="stat-label">总用户数</text>
+    </view>
+    
+    <view class="stat-card stat-today">
+      <text class="stat-number">{{stats.todayNewUsers}}</text>
+      <text class="stat-label">今日新增</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-container">
+    <view class="tab-item {{currentTab === 'user' ? 'active' : ''}}" bindtap="switchTab" data-tab="user">
+      用户管理
+    </view>
+    <view class="tab-item {{currentTab === 'content' ? 'active' : ''}}" bindtap="switchTab" data-tab="content">
+      内容管理
+    </view>
+    <view class="tab-item {{currentTab === 'banner' ? 'active' : ''}}" bindtap="switchTab" data-tab="banner">
+      幻灯片管理
+    </view>
+    
+    <view class="tab-item {{currentTab === 'feedback' ? 'active' : ''}}" bindtap="switchTab" data-tab="feedback">
+      反馈管理
+    </view>
+  </view>
+
+  <!-- 用户管理 -->
+  <view wx:if="{{currentTab === 'user'}}" class="content-container">
+    <view wx:for="{{userList}}" wx:key="_id" class="admin-card user-card">
+      <view class="card-header">
+        <view class="user-info">
+          <view class="user-avatar">
+            <text class="avatar-text">{{item.nickName.charAt(0) || '头'}}</text>
+          </view>
+          <view class="user-details">
+            <text class="user-name">{{item.nickName}}</text>
+            <text class="user-credit">信用分: {{item.creditScore}}</text>
+          </view>
+        </view>
+        <view class="tag {{item.status === 'active' ? 'tag-success' : 'tag-danger'}}">
+          {{item.status === 'active' ? '正常' : '已封禁'}}
+        </view>
+      </view>
+      <view class="card-actions">
+        <button wx:if="{{item.status === 'active'}}" class="btn btn-danger locke-kingdom-button" bindtap="manageUser" data-id="{{item._id}}" data-action="ban">封禁</button>
+        <button wx:if="{{item.status === 'banned'}}" class="btn btn-success locke-kingdom-button" bindtap="manageUser" data-id="{{item._id}}" data-action="unban">解封</button>
+        <button wx:if="{{!item.isAdmin}}" class="btn btn-primary locke-kingdom-button" bindtap="manageUser" data-id="{{item._id}}" data-action="setAdmin">设为管理员</button>
+        <button wx:if="{{item.isAdmin}}" class="btn btn-warning locke-kingdom-button" bindtap="manageUser" data-id="{{item._id}}" data-action="removeAdmin">取消管理员</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容管理 -->
+  <view wx:if="{{currentTab === 'content'}}" class="content-container">
+    <!-- 发布按钮 -->
+    <view class="publish-button-container">
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToEditor">高级编辑器</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToEditAbout">编辑关于我们</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToPokemonManagement">精灵管理</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToTeamManagement">阵容管理</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToPropertyIconManagement">属性图标管理</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToPokemonShowManagement">晒精灵管理</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToEggGroupManagement">蛋组管理</button>
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToEggDataManagement">蛋数据管理</button>
+    </view>
+    
+    <!-- 内容列表 -->
+    <view wx:for="{{contentList}}" wx:key="_id" class="admin-card content-card">
+      <view class="card-header">
+        <view class="card-info">
+          <text class="content-title">{{item.title}}</text>
+          <text class="content-author">作者: {{item.author}}</text>
+          <text class="card-time">{{item.date}}</text>
+        </view>
+        <view class="tag {{item.type === 'news' ? 'tag-info' : 'tag-success'}}">
+          {{item.type === 'news' ? '资讯' : '攻略'}}
+        </view>
+      </view>
+      <view class="card-actions">
+        <button class="btn btn-secondary locke-kingdom-button" bindtap="viewContentDetail" data-id="{{item._id}}">查看</button>
+        <button class="btn btn-primary locke-kingdom-button" bindtap="navigateToEditContent" data-id="{{item._id}}">编辑</button>
+        <button class="btn btn-danger locke-kingdom-button" bindtap="deleteContent" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 幻灯片管理 -->
+  <view wx:if="{{currentTab === 'banner'}}" class="content-container">
+    <!-- 添加幻灯片按钮 -->
+    <view class="publish-button-container">
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToAddBanner">添加幻灯片</button>
+    </view>
+    
+    <!-- 幻灯片列表 -->
+    <view wx:for="{{bannerList}}" wx:key="_id" class="admin-card banner-card">
+      <view class="card-header">
+        <view class="card-info">
+          <text class="card-user">排序: {{item.sort}}</text>
+          <text class="card-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+      <view class="card-content">
+        <image src="{{item.image}}" style="width: 100%; height: 200rpx; border-radius: 8rpx;" mode="aspectFill" />
+      </view>
+      <view class="card-actions">
+        <button class="btn btn-danger locke-kingdom-button" bindtap="deleteBanner" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈管理 -->
+  <view wx:if="{{currentTab === 'feedback'}}" class="content-container">
+    <!-- 查看反馈按钮 -->
+    <view class="publish-button-container">
+      <button class="btn btn-primary locke-kingdom-button publish-button" bindtap="navigateToFeedbackManagement">查看用户反馈</button>
+    </view>
+  </view>
+
+  <!-- 编辑文章模态框 -->
+  <view wx:if="{{showEditModal}}" class="modal-overlay" bindtap="hideEditModal"></view>
+  <view wx:if="{{showEditModal}}" class="modal-container">
+    <view class="modal-header">
+      <text class="modal-title">{{editArticleId ? '编辑文章' : '新建文章'}}</text>
+      <view class="modal-close" bindtap="hideEditModal">×</view>
+    </view>
+    <view class="modal-content" style="padding: 32rpx;">
+      <!-- 标题输入 -->
+      <input 
+        placeholder="请输入文章标题" 
+        bindinput="onTitleInput" 
+        class="form-input" 
+        value="{{articleTitle}}"
+      />
+      
+      <!-- 摘要输入 -->
+      <textarea 
+        placeholder="请输入文章摘要（可选）" 
+        bindinput="onSummaryInput" 
+        class="form-textarea"
+        value="{{articleSummary}}"
+        maxlength="200"
+      />
+      
+      <!-- 封面图上传 -->
+      <view class="form-item">
+        <text class="form-label">封面图片</text>
+        <view class="upload-container" bindtap="uploadCover">
+          <image wx:if="{{coverImageUrl}}" src="{{coverImageUrl}}" mode="aspectFill" class="uploaded-image" />
+          <view wx:else class="upload-btn">
+            <text class="upload-text">点击上传封面图</text>
+          </view>
+        </view>
+        <text wx:if="{{coverImage}}" class="upload-text" style="margin-top: 12rpx; font-size: 20rpx;">点击可重新上传</text>
+      </view>
+      
+      <!-- 编辑器工具栏 -->
+      <view style="display: flex; gap: 16rpx; margin: 24rpx 0;">
+        <button type="primary" size="mini" bindtap="insertImage" class="btn btn-primary" style="flex: 1;">插入图片</button>
+        <button type="default" size="mini" bindtap="clearEditor" class="btn btn-secondary" style="flex: 1;">清空</button>
+      </view>
+      
+      <!-- 富文本编辑器 -->
+      <editor
+        id="editor"
+        class="editor-container"
+        placeholder="请输入文章内容..."
+        bindready="onEditorReady"
+        bindinput="onEditorInput"
+      ></editor>
+      
+      <!-- 发布选项 -->
+      <view class="form-item">
+        <text class="form-label">发布选项</text>
+        <view class="type-selector">
+          <view class="type-option {{type === 'guide' ? 'active' : ''}}" bindtap="selectType" data-type="guide">攻略</view>
+          <view class="type-option {{type === 'news' ? 'active' : ''}}" bindtap="selectType" data-type="news">资讯</view>
+        </view>
+        <radio-group bindchange="onStatusChange" class="status-group" style="margin-top: 16rpx;">
+          <label class="status-option" style="display: flex; align-items: center; margin-right: 32rpx;">
+            <radio value="published" checked="{{status === 'published'}}" />
+            <text style="margin-left: 8rpx;">立即发布</text>
+          </label>
+          <label class="status-option" style="display: flex; align-items: center;">
+            <radio value="draft" checked="{{status === 'draft'}}" />
+            <text style="margin-left: 8rpx;">保存草稿</text>
+          </label>
+        </radio-group>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="button-container">
+        <button type="default" bindtap="saveArticle" class="btn btn-secondary" style="flex: 1;">保存</button>
+        <button type="primary" bindtap="publishArticle" class="btn btn-primary" style="flex: 1;">发布</button>
+      </view>
+    </view>
+  </view>
+</view>

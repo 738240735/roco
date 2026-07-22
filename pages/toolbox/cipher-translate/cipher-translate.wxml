@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="header">
+    <view class="title">🔐 密文翻译</view>
+  </view>
+
+  <view class="main-content">
+    <view class="reference-section">
+      <view class="reference-header" bindtap="toggleReference">
+        <view class="reference-label">📖 密文符号对照表</view>
+        <view class="reference-toggle">{{showReference ? '收起' : '展开'}}</view>
+      </view>
+      
+      <view wx:if="{{showReference}}" class="reference-grid">
+        <view wx:for="{{referenceTable}}" wx:key="char" class="reference-item">
+          <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFit" class="reference-symbol-img"></image>
+          <text wx:else class="reference-symbol-text">{{item.char}}</text>
+          <view class="reference-char">{{item.char}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="image-section">
+      <view wx:if="{{!imagePath}}" class="upload-area" bindtap="chooseImage">
+        <view class="upload-icon">📷</view>
+        <view class="upload-text">点击上传密文图</view>
+        <view class="upload-hint">支持拍照或从相册选择</view>
+      </view>
+      <view wx:else class="image-preview-wrapper">
+        <view class="image-container" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd">
+          <image 
+            src="{{imagePath}}" 
+            mode="widthFix" 
+            class="preview-image"
+            style="transform: scale({{imageScale}}) translate({{imageOffsetX}}px, {{imageOffsetY}}px); transform-origin: center center;"
+          ></image>
+        </view>
+        <view class="image-action" bindtap="chooseImage">更换图片</view>
+      </view>
+    </view>
+
+    <view class="result-section">
+      <view class="result-header">
+        <view class="result-label">翻译结果</view>
+        <view class="result-actions">
+          <view class="action-btn history-btn" bindtap="toggleHistory">
+            <text class="btn-icon">📜</text>
+          </view>
+          <view class="action-btn copy-btn" bindtap="copyResult">
+            <text class="btn-icon">📋</text>
+          </view>
+          <view class="action-btn clear-btn" bindtap="clearResult">
+            <text class="btn-icon">🗑️</text>
+          </view>
+        </view>
+      </view>
+      <view class="result-text">{{decodedText || '点击下方键盘输入...'}}</view>
+      
+      <view wx:if="{{showHistory && historyList.length > 0}}" class="history-list">
+        <view class="history-title">历史记录</view>
+        <view 
+          wx:for="{{historyList}}" 
+          wx:key="*this" 
+          class="history-item"
+          bindtap="selectHistory"
+          data-text="{{item}}"
+          catchlongpress="deleteHistory"
+          data-text="{{item}}"
+        >
+          <text class="history-text">{{item}}</text>
+          <text class="history-delete">长按删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="keyboard-section">
+      <view wx:for="{{keyboardRows}}" wx:key="index" class="keyboard-row">
+        <view 
+          wx:for="{{item}}" 
+          wx:key="id" 
+          wx:for-item="keyItem"
+          class="keyboard-key {{keyItem.value === null ? 'key-empty' : ''}} {{keyItem.value === 'BACK' ? 'key-back' : ''}} {{keyItem.value && Array.isArray(keyItem.value) ? 'key-compound' : ''}}"
+          bindtap="onKeyPress"
+          data-keyid="{{keyItem.id}}"
+        >
+          <image wx:if="{{keyItem.img}}" src="{{keyItem.img}}" mode="aspectFit" class="key-symbol-img"></image>
+          <text wx:else-if="{{keyItem.label}}" class="key-symbol-text">{{keyItem.label}}</text>
+        </view>
+      </view>
+      <view class="keyboard-row">
+        <view class="keyboard-key key-space" bindtap="appendSpace">
+          <text class="key-symbol-text">___</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

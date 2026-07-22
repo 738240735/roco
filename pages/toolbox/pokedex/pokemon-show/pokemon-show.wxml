@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 上传区域 -->- 仅当选择了具体精灵时显示 -->
+  <view wx:if="{{pokemonId !== 'all'}}" class="upload-section">
+    <view class="upload-card">
+      <text class="upload-title">分享你的精灵</text>
+      <view class="upload-area" bindtap="chooseImage">
+        <image wx:if="{{tempImagePath}}" src="{{tempImagePath}}" mode="aspectFill" class="upload-preview" />
+        <view wx:else class="upload-placeholder">
+          <view class="upload-icon-container">
+            <text class="upload-icon">📷</text>
+          </view>
+          <text class="upload-hint">点击上传图片</text>
+          <text class="upload-subhint">分享你的精灵精彩瞬间</text>
+        </view>
+      </view>
+      <textarea class="description-input" placeholder="添加描述，分享你的精灵故事..." value="{{description}}" bindinput="onDescriptionChange"></textarea>
+      <button class="upload-button" bindtap="uploadImage" disabled="{{!tempImagePath}}">
+        <text class="upload-button-text">上传晒精灵</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 提示区域 - 当从工具箱进入时显示 -->
+  <view wx:if="{{pokemonId === 'all'}}" class="upload-hint-section">
+    <view class="hint-card">
+      <view class="hint-icon-container">
+        <text class="hint-icon">💡</text>
+      </view>
+      <text class="hint-text">想要晒精灵？先进入精灵详情页，点击"去晒精灵"按钮来分享你的精灵！</text>
+    </view>
+  </view>
+
+  <!-- 图片展示区域 -->
+  <view class="show-section">
+    <view class="section-header">
+      <text class="section-title">精灵展示</text>
+      <view class="rank-link" bindtap="showRank">
+        <text class="rank-link-text">查看排行榜</text>
+        <text class="rank-link-icon">🏆</text>
+      </view>
+    </view>
+
+    <view class="image-grid">
+      <view wx:for="{{shows}}" wx:key="index" class="image-item">
+        <view class="image-wrapper">
+          <image src="{{item.fileID}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" class="show-image" />
+          <view class="like-button" bindtap="toggleLike" data-id="{{item._id}}" data-liked="{{item.liked}}">
+            <text class="like-icon">{{item.liked ? '❤️' : '🤍'}}</text>
+            <text class="like-count">{{item.likes}}</text>
+          </view>
+        </view>
+        <view class="image-info">
+          <view class="image-user">
+            <text class="user-name">{{item.userName}}</text>
+            <text class="pokemon-name">{{item.pokemonName}}</text>
+          </view>
+          <text wx:if="{{item.description}}" class="image-description">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{shows.length === 0}}" class="empty-state">
+      <view class="empty-icon-container">
+        <text class="empty-icon">📷</text>
+      </view>
+      <text class="empty-text">还没有晒精灵，快来分享你的精灵吧！</text>
+      <text class="empty-subtext">展示你的精灵，与其他训练师分享</text>
+    </view>
+  </view>
+</view>

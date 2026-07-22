@@ -1,0 +1,121 @@
+<view class="container">
+  <view class="card">
+    <view class="title">编辑精灵</view>
+    
+    <view class="form-item">
+      <view class="form-label">精灵图片</view>
+      <view class="image-upload">
+        <view class="image-list">
+          <view wx:for="{{formData.imageUrls}}" wx:key="index" class="image-item">
+            <image src="{{item}}" mode="aspectFill" />
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+              <text>×</text>
+            </view>
+          </view>
+          <view wx:if="{{formData.imageUrls.length < 9}}" class="image-placeholder" bindtap="uploadImage">
+            <text>点击上传图片</text>
+          </view>
+        </view>
+        <text class="image-hint">最多上传9张图片，第一张将作为默认显示</text>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">精灵序号</view>
+      <input placeholder="请输入精灵序号" bindinput="onNumberChange" value="{{formData.number}}" type="number" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">精灵名称</view>
+      <input placeholder="请输入精灵名称" bindinput="onNameChange" value="{{formData.name}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">初始资质</view>
+      <input placeholder="请输入初始资质" bindinput="onQualityChange" value="{{formData.quality}}" type="number" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">主属性</view>
+      <input placeholder="请输入主属性" bindinput="onTypeChange" value="{{formData.type}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">副属性</view>
+      <input placeholder="请输入副属性" bindinput="onSubTypeChange" value="{{formData.subType}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">异色形态图片</view>
+      <view class="image-upload">
+        <view class="image-list">
+          <view wx:for="{{formData.shinyImageUrls}}" wx:key="index" class="image-item">
+            <image src="{{item}}" mode="aspectFill" />
+            <view class="image-delete" bindtap="deleteShinyImage" data-index="{{index}}">
+              <text>×</text>
+            </view>
+          </view>
+          <view wx:if="{{formData.shinyImageUrls.length < 9}}" class="image-placeholder" bindtap="uploadShinyImage">
+            <text>点击上传异色图片</text>
+          </view>
+        </view>
+        <text class="image-hint">最多上传9张图片，第一张将作为默认显示</text>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">特性</view>
+      <textarea placeholder="请输入特性" bindinput="onCharacteristicsChange" value="{{formData.characteristics}}" />
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">能力值</view>
+      <view class="ability-values">
+        <input placeholder="生命" bindinput="onLifeChange" value="{{formData.life}}" type="number" />
+        <input placeholder="物攻" bindinput="onAttackChange" value="{{formData.attack}}" type="number" />
+        <input placeholder="魔攻" bindinput="onSpAttackChange" value="{{formData.spattack}}" type="number" />
+        <input placeholder="物防" bindinput="onDefenseChange" value="{{formData.defense}}" type="number" />
+        <input placeholder="魔防" bindinput="onSpDefenseChange" value="{{formData.spdefense}}" type="number" />
+        <input placeholder="速度" bindinput="onSpeedChange" value="{{formData.speed}}" type="number" />
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">性格推荐</view>
+      <view class="personality-list">
+        <view wx:for="{{personalities}}" wx:key="index" class="personality-item">
+          <view class="personality-main">
+            <input placeholder="性格" bindinput="onPersonalityChange" data-index="{{index}}" value="{{item.text}}" />
+            <input placeholder="增加" bindinput="onPersonalityIncreaseChange" data-index="{{index}}" value="{{item.increase}}" />
+            <view class="arrow up" bindtap="onArrowUpClick" data-index="{{index}}">⬆️</view>
+            <input placeholder="减少" bindinput="onPersonalityDecreaseChange" data-index="{{index}}" value="{{item.decrease}}" />
+            <view class="arrow down" bindtap="onArrowDownClick" data-index="{{index}}">⬇️</view>
+          </view>
+          <view class="remove-button" bindtap="removePersonality" data-index="{{index}}">删除</view>
+        </view>
+        <view class="add-personality" bindtap="addPersonality">
+          <text>添加性格</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">个体值推荐</view>
+      <view class="iv-inputs">
+        <input placeholder="个体值1" bindinput="onIv1Change" value="{{formData.iv1}}" />
+        <input placeholder="个体值2" bindinput="onIv2Change" value="{{formData.iv2}}" />
+        <input placeholder="个体值3" bindinput="onIv3Change" value="{{formData.iv3}}" />
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">进化方式</view>
+      <textarea placeholder="请输入进化方式" bindinput="onEvolutionMethodChange" value="{{formData.evolutionMethod}}" />
+    </view>
+    
+    <view class="form-actions">
+      <button class="cancel-button" bindtap="cancel">取消</button>
+      <button class="submit-button" bindtap="submit" disabled="{{loading}}">{{loading ? '提交中...' : '提交'}}</button>
+    </view>
+  </view>
+</view>

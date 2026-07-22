@@ -1,0 +1,115 @@
+<view class="container">
+  <view class="header">
+    <text class="title">蛋数据管理</text>
+  </view>
+  
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text style="font-size: 28rpx; color: #666; margin-top: 24rpx;">加载中...</text>
+  </view>
+  
+  <view wx:elif="{{!loading && eggData.length > 0}}" class="egg-data-list">
+    <view class="egg-data-card" wx:for="{{eggData}}" wx:key="_id">
+      <view class="egg-data-header">
+        <text class="egg-data-name">#{{item.number}} {{item.name}}</text>
+      </view>
+      
+      <view class="egg-data-info">
+        <view class="info-row">
+          <text class="info-label">尺寸:</text>
+          <text class="info-value">{{item.sizeMin}}m - {{item.sizeMax}}m</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">重量:</text>
+          <text class="info-value">{{item.weightMin}}kg - {{item.weightMax}}kg</text>
+        </view>
+      </view>
+      
+      <view class="action-buttons">
+        <button class="edit-button" bindtap="openEditModal" data-item="{{item}}">编辑</button>
+        <button class="delete-button" bindtap="deleteEggData" data-item="{{item}}">删除</button>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:else class="empty-container">
+    <view class="empty-icon">🥚</view>
+    <text class="empty-title">未加载到蛋数据</text>
+    <text class="empty-subtitle">请点击下方按钮初始化数据</text>
+  </view>
+  
+  <view class="action-container">
+    <button class="add-button" bindtap="openAddModal" disabled="{{loading}}">添加数据</button>
+    <button class="batch-button" bindtap="openBatchModal" disabled="{{loading}}">批量上传</button>
+    <button class="init-button" bindtap="initEggData" disabled="{{loading}}">初始化数据</button>
+    <button class="reload-button" bindtap="reload" disabled="{{loading}}">重新加载</button>
+  </view>
+  
+  <view wx:if="{{showAddModal || showEditModal}}" class="modal-overlay" bindtap="closeModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">{{showAddModal ? '添加蛋数据' : '编辑蛋数据'}}</text>
+        <text class="modal-close" bindtap="closeModal">✕</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">精灵编号</text>
+        <input class="input" type="number" placeholder="请输入精灵编号" value="{{newNumber}}" bindinput="onNumberInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">精灵名称</text>
+        <input class="input" placeholder="请输入精灵名称" value="{{newName}}" bindinput="onNameInput" />
+      </view>
+      
+      <view class="form-row">
+        <view class="form-item half">
+          <text class="label">最小尺寸(m)</text>
+          <input class="input" type="digit" placeholder="0" value="{{newSizeMin}}" bindinput="onSizeMinInput" />
+        </view>
+        <view class="form-item half">
+          <text class="label">最大尺寸(m)</text>
+          <input class="input" type="digit" placeholder="0" value="{{newSizeMax}}" bindinput="onSizeMaxInput" />
+        </view>
+      </view>
+      
+      <view class="form-row">
+        <view class="form-item half">
+          <text class="label">最小重量(kg)</text>
+          <input class="input" type="digit" placeholder="0" value="{{newWeightMin}}" bindinput="onWeightMinInput" />
+        </view>
+        <view class="form-item half">
+          <text class="label">最大重量(kg)</text>
+          <input class="input" type="digit" placeholder="0" value="{{newWeightMax}}" bindinput="onWeightMaxInput" />
+        </view>
+      </view>
+      
+      <view class="modal-buttons">
+        <button class="cancel-button" bindtap="closeModal">取消</button>
+        <button class="save-button" bindtap="{{showAddModal ? 'addEggData' : 'saveEdit'}}" loading="{{loading}}" disabled="{{loading}}">保存</button>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:if="{{showBatchModal}}" class="modal-overlay" bindtap="closeModal">
+    <view class="modal-content batch-modal" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">批量上传数据</text>
+        <text class="modal-close" bindtap="closeModal">✕</text>
+      </view>
+      
+      <view class="form-item">
+        <view class="label-row">
+          <text class="label">数据内容</text>
+          <text class="format-help" bindtap="showBatchFormat">格式说明</text>
+        </view>
+        <textarea class="batch-textarea" placeholder="请输入要批量添加的数据，每行一条，字段用Tab或逗号分隔：&#10;精灵编号,精灵名称,最小尺寸,最大尺寸,最小重量,最大重量&#10;&#10;示例：&#10;1,旋叶虫,0.04,0.06,0.05,0.10&#10;2,星尘虫,0.06,0.08,0.26,0.33" value="{{batchText}}" bindinput="onBatchTextInput" auto-height maxlength="-1" />
+      </view>
+      
+      <view class="modal-buttons">
+        <button class="cancel-button" bindtap="closeModal">取消</button>
+        <button class="save-button" bindtap="batchAddEggData" loading="{{loading}}" disabled="{{loading}}">确认上传</button>
+      </view>
+    </view>
+  </view>
+</view>
